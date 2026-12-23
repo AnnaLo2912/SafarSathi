@@ -261,7 +261,7 @@ export default function WalletPanel() {
       {/* ── BALANCE CARDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         {/* USD */}
-        <div className="bg-cream rounded-3xl p-8 relative overflow-hidden border-2 border-deepblue/10">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-sand">
           <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-deepblue/5" />
           <div className="relative z-10">
             <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-3">
@@ -277,7 +277,7 @@ export default function WalletPanel() {
         </div>
 
         {/* INR */}
-        <div className="bg-cream rounded-3xl p-8 relative overflow-hidden border-2 border-saffron/20">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-sand">
           <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-saffron/10" />
           <div className="relative z-10">
             <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-3">
@@ -294,8 +294,8 @@ export default function WalletPanel() {
       </div>
 
       {/* ── ADD MONEY SECTION ── */}
-      <div className="bg-sand rounded-3xl p-8 mb-8">
-        <div className="flex items-start justify-between mb-6">
+      <div className="bg-sand rounded-3xl p-4 sm:p-8 mb-8">
+        <div className="flex flex-col sm:flex-row items-start justify-between gap-3 mb-6">
           <div>
             <h2 className="font-playfair text-xl text-charcoal font-semibold">
               Add Money to Wallet
@@ -314,14 +314,14 @@ export default function WalletPanel() {
           <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-3 block">
             Select Currency
           </label>
-          <div className="grid grid-cols-5 gap-3">
+          <div className="grid grid-cols-5 gap-1 sm:gap-3">
             {currencies.map((curr) => (
               <button
                 key={curr}
                 onClick={() => setTopUpCurrency(curr)}
                 className={`border-2 rounded-xl py-3 text-center transition-all duration-300 ${
                   topUpCurrency === curr
-                    ? 'border-saffron bg-saffron/10'
+                    ? 'border-clay bg-peach/20'
                     : 'border-sand bg-cream hover:border-saffron/50'
                 }`}
               >
@@ -361,14 +361,14 @@ export default function WalletPanel() {
           <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-3 block">
             Quick Select
           </label>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {quickAmounts.map((amount) => (
               <button
                 key={amount}
                 onClick={() => setTopUpAmount(amount.toString())}
                 className={`border-2 rounded-2xl py-3 text-center transition-all duration-300 ${
                   topUpAmount === amount.toString()
-                    ? 'border-saffron bg-saffron/10'
+                    ? 'border-clay bg-peach/20'
                     : 'border-sand bg-cream hover:border-saffron/50'
                 }`}
               >

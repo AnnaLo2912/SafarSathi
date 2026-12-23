@@ -1,7 +1,11 @@
+import {
+  PiBackpackDuotone, PiBuildingsDuotone, PiDiamondDuotone,
+  PiMapPinDuotone, PiPencilLineDuotone, PiSparkleDuotone,
+} from 'react-icons/pi'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { auth } from '../../firebase'
-import { FiDollarSign, FiMapPin, FiPackage, FiAward, FiHome, FiEdit3, FiZap } from 'react-icons/fi'
+import { FiDollarSign, FiMapPin, FiPackage, FiAward, FiHome } from 'react-icons/fi'
 import { getPlaceImage } from '../../services/unsplash'
 
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001'
@@ -366,7 +370,7 @@ function CustomItineraryBuilder({ currentUser }) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
                   <input type="text" placeholder="Activity name (e.g. Amber Fort)"
                     value={act.name} onChange={e => updateActivity(day.id, actIdx, 'name', e.target.value)}
-                    className="md:col-span-2 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-4 py-2.5 rounded-xl transition-colors" />
+                    className="min-w-0 md:col-span-2 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-4 py-2.5 rounded-xl transition-colors" />
                   <input type="text" placeholder="Time (e.g. 10:00 AM)"
                     value={act.time} onChange={e => updateActivity(day.id, actIdx, 'time', e.target.value)}
                     className="bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-4 py-2.5 rounded-xl transition-colors" />
@@ -374,7 +378,7 @@ function CustomItineraryBuilder({ currentUser }) {
                 <div className="flex gap-3">
                   <input type="text" placeholder="Notes or tips..."
                     value={act.notes} onChange={e => updateActivity(day.id, actIdx, 'notes', e.target.value)}
-                    className="flex-1 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-4 py-2.5 rounded-xl transition-colors" />
+                    className="flex-1 min-w-0 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-4 py-2.5 rounded-xl transition-colors" />
                   {day.activities.length > 1 && (
                     <button onClick={() => removeActivity(day.id, actIdx)} className="text-red-400 hover:text-red-600 px-3 font-bold text-lg">✕</button>
                   )}
@@ -541,7 +545,7 @@ function EditItineraryModal({ itinerary, rawTripId, currentUser, onClose, onSave
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2">
                         <input type="text" placeholder="Activity name" value={act.name}
                           onChange={e => updateAct(day.id, idx, 'name', e.target.value)}
-                          className="md:col-span-2 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-3 py-2.5 rounded-xl transition-colors" />
+                          className="min-w-0 md:col-span-2 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-3 py-2.5 rounded-xl transition-colors" />
                         <input type="text" placeholder="Time" value={act.time}
                           onChange={e => updateAct(day.id, idx, 'time', e.target.value)}
                           className="bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-3 py-2.5 rounded-xl transition-colors" />
@@ -549,7 +553,7 @@ function EditItineraryModal({ itinerary, rawTripId, currentUser, onClose, onSave
                       <div className="flex gap-3">
                         <input type="text" placeholder="Tips or notes..." value={act.notes}
                           onChange={e => updateAct(day.id, idx, 'notes', e.target.value)}
-                          className="flex-1 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-3 py-2.5 rounded-xl transition-colors" />
+                          className="flex-1 min-w-0 bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-sm text-charcoal px-3 py-2.5 rounded-xl transition-colors" />
                         {day.activities.length > 1 && (
                           <button onClick={() => removeAct(day.id, idx)} className="text-red-400 hover:text-red-600 px-2 font-bold">✕</button>
                         )}
@@ -736,29 +740,22 @@ export default function TripPlanner() {
   // ── STATE A: Form ───────────────────────────────────────────
   if (!itinerary && !loading) {
     return (
-      <div className="py-16">
-        <div className="text-center mb-3">
-          <span className="font-garamond text-xs uppercase tracking-widest text-terracotta">✦ Powered by Gemini AI</span>
-        </div>
-        <div className="text-center mb-2">
-          <h2 className="font-playfair text-5xl md:text-6xl text-charcoal font-bold italic">Plan your perfect</h2>
-        </div>
-        <div className="text-center mb-10">
-          <h2 className="font-playfair text-5xl md:text-6xl text-clay font-bold italic">Indian journey.</h2>
-        </div>
-
-        {/* Mode toggle */}
-        <div className="flex justify-center mb-8">
-          <div className="bg-sand rounded-2xl p-1.5 flex gap-1">
-            <button onClick={() => setMode('ai')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-garamond text-sm font-semibold transition-all duration-200 ${mode === 'ai' ? 'bg-charcoal text-cream shadow-sm' : 'text-muted hover:text-charcoal'}`}>
-              <FiZap size={16} /> AI Generate
+      <div className="mx-auto max-w-3xl">
+        <h1 className="text-center font-playfair text-4xl sm:text-5xl font-bold leading-tight mb-6">
+          Plan your perfect <em className="text-clay">Indian journey.</em>
+        </h1>
+        <div className="mx-auto mb-6 flex w-fit rounded-2xl border border-sand bg-white p-1 shadow-sm">
+          {[
+            { id: 'ai', label: 'AI Generate', icon: <PiSparkleDuotone size={20} /> },
+            { id: 'custom', label: 'Build My Own', icon: <PiPencilLineDuotone size={20} /> },
+          ].map(({ id, label, icon }) => (
+            <button key={id} aria-pressed={mode === id} onClick={() => setMode(id)}
+              className={`flex items-center justify-center gap-1.5 px-2 sm:px-6 py-3 rounded-xl text-sm font-semibold transition-colors ${
+                mode === id ? 'bg-charcoal text-white' : 'text-muted hover:bg-cream'
+              }`}>
+              {icon} {label}
             </button>
-            <button onClick={() => setMode('custom')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-garamond text-sm font-semibold transition-all duration-200 ${mode === 'custom' ? 'bg-charcoal text-cream shadow-sm' : 'text-muted hover:text-charcoal'}`}>
-              <FiEdit3 size={16} /> Build My Own
-            </button>
-          </div>
+          ))}
         </div>
 
         {mode === 'custom' ? (
@@ -771,92 +768,103 @@ export default function TripPlanner() {
               <div className="max-w-2xl mx-auto mb-6 bg-red-50 border border-red-200 text-red-600 font-garamond text-sm px-4 py-3 rounded-xl">❌ {error}</div>
             )}
 
-            <div className="bg-sand rounded-3xl p-8 md:p-10 max-w-2xl mx-auto shadow-sm">
+            <div className="bg-white rounded-3xl p-5 sm:p-8 border border-sand shadow-sm">
               <form onSubmit={handleGenerate} className="space-y-5">
-                <h3 className="font-playfair text-2xl text-charcoal font-semibold mb-6">Where do you want to go?</h3>
+                <h2 className="font-playfair text-2xl font-semibold">Where do you want to go?</h2>
 
                 {/* Destination */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Destination</label>
-                  <input type="text" placeholder="e.g. Jaipur, Varanasi, Kerala..."
-                    value={query} onChange={e => setQuery(e.target.value)} required
-                    className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors" />
+                  <label htmlFor="destination" className="text-sm font-semibold mb-2 block">Destination</label>
+                  <div className="relative">
+                    <PiMapPinDuotone size={23} className="absolute left-3 top-3 text-clay" />
+                    <input id="destination" type="text" placeholder="e.g. Jaipur, Varanasi, Kerala..."
+                      value={query} onChange={e => setQuery(e.target.value)} required
+                      className="w-full min-w-0 bg-cream border border-cream text-base pl-11 pr-3 h-12 rounded-xl" />
+                  </div>
                 </div>
 
                 {/* Date + Nights */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-4">
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Travel Start Date</label>
-                    <input type="date" value={startDate} min={new Date().toISOString().split('T')[0]}
+                    <label htmlFor="start" className="text-sm font-semibold mb-2 block">Start date</label>
+                    <input id="start" type="date" value={startDate} min={new Date().toISOString().split('T')[0]}
                       onChange={e => setStartDate(e.target.value)}
-                      className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors" />
+                      className="w-full min-w-0 bg-cream border border-cream text-base px-3 h-12 rounded-xl" />
                   </div>
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Number of Nights</label>
-                    <select value={nights} onChange={e => setNights(e.target.value)}
-                      className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors">
+                    <label htmlFor="nights" className="text-sm font-semibold mb-2 block">Nights</label>
+                    <select id="nights" value={nights} onChange={e => setNights(e.target.value)}
+                      className="w-full min-w-0 bg-cream border border-cream text-base px-3 h-12 rounded-xl">
                       {[1,2,3,4,5,6,7,10,14].map(n => <option key={n} value={n}>{n} night{n > 1 ? 's' : ''}</option>)}
                     </select>
                   </div>
                 </div>
 
-                {/* Currency + Budget */}
-                <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Currency & Budget</label>
-                  <div className="flex gap-3">
-                    <select value={currency} onChange={e => setCurrency(e.target.value)}
-                      className="bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-4 rounded-2xl transition-colors w-40 shrink-0">
-                      {CURRENCIES.map(c => (
-                        <option key={c.code} value={c.code}>{c.code} {c.symbol}</option>
-                      ))}
-                    </select>
-                    <div className="flex-1 relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 font-playfair text-lg text-muted">{selectedCurrency.symbol}</span>
-                      <input type="number" min="1" value={budget} onChange={e => setBudget(e.target.value)}
-                        className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal pl-9 pr-5 py-4 rounded-2xl transition-colors" />
+                <div className="grid sm:grid-cols-[3fr_2fr] gap-4">
+                  {/* Currency + Budget */}
+                  <div>
+                    <label htmlFor="budget" className="text-sm font-semibold mb-2 block">Budget</label>
+                    <div className="flex gap-2">
+                      <select id="currency" aria-label="Currency" value={currency} onChange={e => setCurrency(e.target.value)}
+                        className="min-w-0 bg-cream border border-cream text-base px-3 h-12 rounded-xl w-24 sm:w-32 shrink-0">
+                        {CURRENCIES.map(c => (
+                          <option key={c.code} value={c.code}>{c.code} {c.symbol}</option>
+                        ))}
+                      </select>
+                      <div className="min-w-0 flex-1 relative">
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 font-playfair text-lg text-muted">{selectedCurrency.symbol}</span>
+                        <input id="budget" type="number" min="1" value={budget} onChange={e => setBudget(e.target.value)}
+                          className="w-full min-w-0 bg-cream border border-cream text-base pl-9 pr-2 h-12 rounded-xl" />
+                      </div>
                     </div>
+                    {/* INR conversion preview */}
+                    {currency !== 'INR' && budget && (
+                      <div className="mt-2 font-garamond text-sm text-muted flex items-center gap-2">
+                        <span>≈</span>
+                        <span className="text-charcoal font-semibold">₹{budgetINR.toLocaleString('en-IN')}</span>
+                        <span>at 1 {currency} = ₹{exchangeRate.toFixed(2)}</span>
+                      </div>
+                    )}
                   </div>
-                  {/* INR conversion preview */}
-                  {currency !== 'INR' && budget && (
-                    <div className="mt-2 font-garamond text-sm text-muted flex items-center gap-2">
-                      <span>≈</span>
-                      <span className="text-charcoal font-semibold">₹{budgetINR.toLocaleString('en-IN')}</span>
-                      <span>at 1 {currency} = ₹{exchangeRate.toFixed(2)}</span>
-                    </div>
-                  )}
+
+                  {/* Travelers */}
+                  <div>
+                    <label htmlFor="travelers" className="text-sm font-semibold mb-2 block">Travelers</label>
+                    <select id="travelers" value={travelers} onChange={e => setTravelers(e.target.value)}
+                      className="w-full min-w-0 bg-cream border border-cream text-base px-3 h-12 rounded-xl">
+                      {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n} {n === 1 ? 'person' : 'people'}</option>)}
+                    </select>
+                  </div>
                 </div>
 
-                {/* Travelers */}
-                <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Travelers</label>
-                  <select value={travelers} onChange={e => setTravelers(e.target.value)}
-                    className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors">
-                    {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n} {n === 1 ? 'person' : 'people'}</option>)}
-                  </select>
-                </div>
-
-                {/* Trip Style */}
-                <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Trip Style</label>
-                  <div className="grid grid-cols-3 gap-3">
+                <fieldset>
+                  <legend className="text-sm font-semibold mb-2">Trip style</legend>
+                  <div className="grid sm:grid-cols-3 gap-2 sm:gap-3">
                     {[
-                      { value: 'budget',  label: '🎒 Budget',  desc: 'Affordable & local'  },
-                      { value: 'comfort', label: '🏨 Comfort', desc: 'Mid-range & relaxed'  },
-                      { value: 'luxury',  label: '✨ Luxury',  desc: 'Premium & exclusive'  },
+                      { value: 'budget', label: 'Budget', icon: <PiBackpackDuotone />, desc: 'Affordable & local' },
+                      { value: 'comfort', label: 'Comfort', icon: <PiBuildingsDuotone />, desc: 'Mid-range & relaxed' },
+                      { value: 'luxury', label: 'Luxury', icon: <PiDiamondDuotone />, desc: 'Premium & exclusive' },
                     ].map(style => (
-                      <button key={style.value} type="button" onClick={() => setTripStyle(style.value)}
-                        className={`rounded-2xl px-4 py-3 text-left transition-all duration-200 border-2 ${tripStyle === style.value ? 'border-saffron bg-saffron/10' : 'border-sand bg-cream hover:border-saffron/40'}`}>
-                        <div className="font-garamond text-sm font-semibold text-charcoal">{style.label}</div>
-                        <div className="font-garamond text-xs text-muted mt-0.5">{style.desc}</div>
+                      <button key={style.value} type="button" aria-pressed={tripStyle === style.value}
+                        onClick={() => setTripStyle(style.value)}
+                        className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors border-2 ${
+                          tripStyle === style.value ? 'border-clay bg-peach/20' : 'border-sand hover:border-clay'
+                        }`}>
+                        <span className="text-2xl text-clay">{style.icon}</span>
+                        <span className="text-sm font-semibold">
+                          {style.label}
+                          <span className="block text-xs text-muted font-normal mt-0.5">{style.desc}</span>
+                        </span>
                       </button>
                     ))}
                   </div>
-                </div>
+                </fieldset>
 
                 <button type="submit" disabled={!query.trim()}
-                  className="w-full bg-charcoal text-cream font-garamond text-sm uppercase tracking-widest py-5 rounded-2xl hover:bg-saffron hover:text-charcoal transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed mt-4">
-                  ✦ Generate My Itinerary
+                  className="w-full flex items-center justify-center gap-2 bg-clay text-white text-base font-semibold py-3.5 rounded-xl hover:bg-charcoal transition-colors disabled:bg-stone-600 disabled:cursor-not-allowed">
+                  <PiSparkleDuotone size={21} /> Generate My Itinerary
                 </button>
+                <p className="text-center text-xs text-muted mt-3">Powered by Gemini AI</p>
                 {!currentUser && (
                   <p className="text-center font-garamond text-xs text-muted">💡 Login to save your itineraries</p>
                 )}
