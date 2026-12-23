@@ -97,6 +97,10 @@ html::-webkit-scrollbar {
   border-color: #dedbd3;
 }
 
+.workspace button.border-sand:hover {
+  border-color: var(--color-clay);
+}
+
 .workspace :is(input, select, textarea):is(.border-sand, .border-cream) {
   border-color: #a6a39d;
 }
