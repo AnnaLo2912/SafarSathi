@@ -96,7 +96,7 @@ export default function EarningsPanel() {
   const transactions = dynamicData.transactions
 
   if (loading) {
-    return <div className="page-fade-in p-8 text-charcoal/60 font-garamond">Loading earnings data...</div>
+    return <div className="page-fade-in p-8 text-muted font-garamond">Loading earnings data...</div>
   }
 
   return (
@@ -110,7 +110,7 @@ export default function EarningsPanel() {
           <h1 className="font-playfair text-4xl text-charcoal font-bold">
             Money well
           </h1>
-          <p className="font-playfair text-4xl text-saffron italic font-bold flex items-center gap-2">
+          <p className="font-playfair text-4xl text-clay italic font-bold flex items-center gap-2">
             earned. <FiDollarSign size={24} />
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function EarningsPanel() {
               className={`px-5 py-2 rounded-full font-garamond text-sm cursor-pointer transition-all duration-200 ${
                 period === p
                   ? 'bg-charcoal text-cream'
-                  : 'text-charcoal/50 hover:text-charcoal'
+                  : 'text-muted hover:text-charcoal'
               }`}
             >
               {p.charAt(0).toUpperCase() + p.slice(1)}
@@ -139,7 +139,7 @@ export default function EarningsPanel() {
         <div className="bg-deepblue rounded-3xl p-6 md:col-span-2 relative overflow-hidden">
           <div className="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-white/5" />
           <div className="relative z-10">
-            <p className="font-garamond text-xs uppercase tracking-widest text-white/50 mb-2">
+            <p className="font-garamond text-xs uppercase tracking-widest text-white mb-2">
               {period === 'week'
                 ? 'This Week'
                 : period === 'month'
@@ -153,7 +153,7 @@ export default function EarningsPanel() {
               <span className="bg-green-500/20 text-green-400 font-garamond text-sm px-3 py-1 rounded-full">
                 {data.growth}
               </span>
-              <span className="font-garamond text-sm text-white/50">
+              <span className="font-garamond text-sm text-white">
                 vs last {period}
               </span>
             </div>
@@ -162,26 +162,26 @@ export default function EarningsPanel() {
 
         {/* Stat 2 - Trips */}
         <div className="bg-sand rounded-3xl p-6">
-          <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-2">
+          <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-2">
             Trips
           </p>
           <p className="font-playfair text-4xl text-charcoal font-bold mb-1">
             {data.trips}
           </p>
-          <p className="font-garamond text-sm text-charcoal/50">
+          <p className="font-garamond text-sm text-muted">
             completed
           </p>
         </div>
 
         {/* Stat 3 - Avg Per Trip */}
         <div className="bg-sand rounded-3xl p-6">
-          <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-2">
+          <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-2">
             Avg Per Trip
           </p>
           <p className="font-playfair text-4xl text-charcoal font-bold mb-1">
             {data.avgPerTrip}
           </p>
-          <p className="font-garamond text-sm text-charcoal/50">
+          <p className="font-garamond text-sm text-muted">
             per booking
           </p>
         </div>
@@ -195,7 +195,7 @@ export default function EarningsPanel() {
           <h2 className="font-playfair text-xl text-charcoal font-bold">
             Transaction History
           </h2>
-          <p className="font-garamond text-xs text-charcoal/40 uppercase tracking-wider">
+          <p className="font-garamond text-xs text-muted uppercase tracking-wider">
             {transactions.length} transactions
           </p>
         </div>
@@ -221,14 +221,14 @@ export default function EarningsPanel() {
                 <p className="font-playfair text-sm text-charcoal font-semibold">
                   {transaction.tourist}
                 </p>
-                <p className="font-garamond text-xs text-charcoal/40">
+                <p className="font-garamond text-xs text-muted">
                   {transaction.country}
                 </p>
               </div>
-              <p className="font-garamond text-sm text-charcoal/60 mt-0.5">
+              <p className="font-garamond text-sm text-muted mt-0.5">
                 {transaction.service}
               </p>
-              <p className="font-garamond text-xs text-charcoal/40 mt-0.5">
+              <p className="font-garamond text-xs text-muted mt-0.5">
                 {transaction.date}
               </p>
             </div>
@@ -241,7 +241,7 @@ export default function EarningsPanel() {
               <span className="bg-green-100 text-green-700 font-garamond text-xs px-3 py-0.5 rounded-full">
                 ✓ {transaction.status}
               </span>
-              <p className="font-garamond text-xs text-charcoal/40">
+              <p className="font-garamond text-xs text-muted">
                 {transaction.method}
               </p>
             </div>

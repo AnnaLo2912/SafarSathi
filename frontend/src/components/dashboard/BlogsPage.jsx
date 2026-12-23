@@ -82,9 +82,9 @@ function BlogCard({ blog, currentUid, onLike }) {
           <span className="text-xs">{stars}</span>
         </div>
         {/* Destination overlay */}
-        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15 p-4">
           <h3 className="font-playfair text-xl text-white font-bold leading-tight">{blog.title}</h3>
-          <p className="font-garamond text-sm text-white/80">📍 {blog.destination}</p>
+          <p className="font-garamond text-sm text-white">📍 {blog.destination}</p>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ function BlogCard({ blog, currentUid, onLike }) {
             </div>
             <div>
               <p className="font-playfair text-xs text-charcoal font-semibold">{blog.authorName}</p>
-              <p className="font-garamond text-xs text-charcoal/40">
+              <p className="font-garamond text-xs text-muted">
                 {new Date(blog.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
               </p>
             </div>
@@ -139,7 +139,7 @@ function BlogCard({ blog, currentUid, onLike }) {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-garamond text-sm font-semibold transition-all duration-200 ${
               liked
                 ? 'bg-red-100 text-red-500 border border-red-200'
-                : 'bg-white border border-charcoal/10 text-charcoal/50 hover:border-red-200 hover:text-red-400'
+                : 'bg-white border border-charcoal/10 text-muted hover:border-red-200 hover:text-red-400'
             }`}
           >
             <span className={`text-base transition-transform duration-200 ${liked ? 'scale-125' : ''}`}>
@@ -169,7 +169,7 @@ function BlogModal({ blog, onClose, currentUid, onLike }) {
             {blog.coverImage && (
               <img src={blog.coverImage} alt={blog.title} className="w-full h-full object-cover opacity-70" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15" />
             <button onClick={onClose}
               className="absolute top-4 right-4 bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full font-garamond text-sm hover:bg-white/30 transition-all">
               ✕ Close
@@ -179,7 +179,7 @@ function BlogModal({ blog, onClose, currentUid, onLike }) {
                 {t.label}
               </span>
               <h2 className="font-playfair text-3xl text-white font-bold">{blog.title}</h2>
-              <p className="font-garamond text-white/80 mt-1">📍 {blog.destination}</p>
+              <p className="font-garamond text-white mt-1">📍 {blog.destination}</p>
             </div>
           </div>
 
@@ -219,7 +219,7 @@ function BlogModal({ blog, onClose, currentUid, onLike }) {
                 <div className="space-y-2">
                   {blog.tips.map((tip, i) => (
                     <div key={i} className="flex items-start gap-3 font-garamond text-base text-charcoal/70">
-                      <span className="text-saffron">→</span> {tip}
+                      <span className="text-clay">→</span> {tip}
                     </div>
                   ))}
                 </div>
@@ -234,7 +234,7 @@ function BlogModal({ blog, onClose, currentUid, onLike }) {
                 </div>
                 <div>
                   <p className="font-playfair text-base text-charcoal font-semibold">{blog.authorName}</p>
-                  <p className="font-garamond text-xs text-charcoal/40">
+                  <p className="font-garamond text-xs text-muted">
                     {new Date(blog.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </p>
                 </div>
@@ -328,7 +328,7 @@ export default function BlogsPage() {
         <div>
           <p className="font-garamond text-xs uppercase tracking-widest text-terracotta mb-1">✦ Community Stories</p>
           <h1 className="font-playfair text-4xl text-charcoal font-bold">Travel Blogs</h1>
-          <p className="font-garamond text-base text-charcoal/60 mt-1">Real experiences from real travellers</p>
+          <p className="font-garamond text-base text-muted mt-1">Real experiences from real travellers</p>
         </div>
         {currentUser && (
           <button onClick={() => setShowCreate(true)}
@@ -388,7 +388,7 @@ export default function BlogsPage() {
         <div className="text-center py-20">
           <div className="text-6xl mb-4">📖</div>
           <h3 className="font-playfair text-2xl text-charcoal font-bold mb-2">No blogs yet</h3>
-          <p className="font-garamond text-charcoal/60 mb-6">Be the first to share your travel story!</p>
+          <p className="font-garamond text-muted mb-6">Be the first to share your travel story!</p>
           {currentUser && (
             <button onClick={() => setShowCreate(true)}
               className="bg-saffron text-charcoal font-garamond text-sm uppercase tracking-widest px-6 py-3 rounded-2xl hover:bg-amber-400 transition-all">
@@ -417,7 +417,7 @@ export default function BlogsPage() {
       {!currentUser && (
         <div className="mt-12 bg-sand rounded-3xl p-8 text-center">
           <p className="font-playfair text-xl text-charcoal font-bold mb-2">Have a travel story?</p>
-          <p className="font-garamond text-charcoal/60 mb-4">Login to share your experience with the SafarSathi community</p>
+          <p className="font-garamond text-muted mb-4">Login to share your experience with the SafarSathi community</p>
           <a href="/login" className="bg-charcoal text-cream font-garamond text-sm uppercase tracking-widest px-6 py-3 rounded-2xl hover:bg-saffron hover:text-charcoal transition-all">
             Login to Post
           </a>

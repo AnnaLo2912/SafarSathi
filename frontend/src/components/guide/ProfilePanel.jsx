@@ -275,7 +275,7 @@ export default function ProfilePanel() {
           <h1 className="font-playfair text-4xl text-charcoal font-bold">
             Guide Profile
           </h1>
-          <p className="font-playfair text-4xl text-saffron italic font-bold">
+          <p className="font-playfair text-4xl text-clay italic font-bold">
             & Settings.
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function ProfilePanel() {
           <div className="flex gap-3">
             <button
               onClick={handleCancel}
-              className="border border-sand text-charcoal/50 font-garamond text-sm uppercase tracking-wider px-6 py-3 rounded-xl hover:border-charcoal hover:text-charcoal transition-all duration-300 cursor-pointer"
+              className="border border-sand text-muted font-garamond text-sm uppercase tracking-wider px-6 py-3 rounded-xl hover:border-charcoal hover:text-charcoal transition-all duration-300 cursor-pointer"
             >
               Cancel
             </button>
@@ -323,7 +323,7 @@ export default function ProfilePanel() {
           <div className="bg-sand rounded-3xl p-8 mb-6 text-center">
             {/* Avatar */}
             <div className="mx-auto mb-4 relative w-28 h-28">
-              <div className="absolute inset-0 rounded-full bg-saffron flex items-center justify-center font-playfair text-5xl font-bold text-white">
+              <div className="absolute inset-0 rounded-full bg-clay flex items-center justify-center font-playfair text-5xl font-bold text-white">
                 {(form.name?.[0] || 'G').toUpperCase()}
               </div>
               <div className="absolute bottom-1 right-1 w-9 h-9 rounded-full bg-charcoal flex items-center justify-center text-white text-sm cursor-pointer border-2 border-cream">
@@ -337,7 +337,7 @@ export default function ProfilePanel() {
             </h2>
 
             {/* Location */}
-            <p className="font-garamond text-sm text-charcoal/60 mb-3 flex items-center gap-2">
+            <p className="font-garamond text-sm text-muted mb-3 flex items-center gap-2">
               <FiMapPin size={14} /> {form.location || 'Location not set'}
             </p>
 
@@ -347,7 +347,7 @@ export default function ProfilePanel() {
                 ⭐ {displayTotalReviews > 0 ? displayAvgRating.toFixed(1) : '0.0'}
               </p>
               <div className="w-px h-4 bg-charcoal/20" />
-              <p className="font-garamond text-sm text-charcoal/50">
+              <p className="font-garamond text-sm text-muted">
                 {displayTotalReviews} reviews
               </p>
             </div>
@@ -363,7 +363,7 @@ export default function ProfilePanel() {
                 <p className="font-playfair text-xl text-charcoal font-bold">
                   {completedTripsCount}
                 </p>
-                <p className="font-garamond text-xs text-charcoal/40 mt-0.5">
+                <p className="font-garamond text-xs text-muted mt-0.5">
                   Trips
                 </p>
               </div>
@@ -371,7 +371,7 @@ export default function ProfilePanel() {
                 <p className="font-playfair text-xl text-charcoal font-bold">
                   {form.experience}
                 </p>
-                <p className="font-garamond text-xs text-charcoal/40 mt-0.5">
+                <p className="font-garamond text-xs text-muted mt-0.5">
                   Experience
                 </p>
               </div>
@@ -379,7 +379,7 @@ export default function ProfilePanel() {
                 <p className="font-playfair text-xl text-charcoal font-bold">
                   ₹{form.rate || 0}
                 </p>
-                <p className="font-garamond text-xs text-charcoal/40 mt-0.5">
+                <p className="font-garamond text-xs text-muted mt-0.5">
                   Per Day
                 </p>
               </div>
@@ -455,7 +455,7 @@ export default function ProfilePanel() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Full Name */}
               <div>
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Full Name
                 </label>
                 <input
@@ -473,7 +473,7 @@ export default function ProfilePanel() {
 
               {/* Email */}
               <div>
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Email Address
                 </label>
                 <input
@@ -488,7 +488,7 @@ export default function ProfilePanel() {
 
               {/* Phone */}
               <div>
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Phone Number
                 </label>
                 <input
@@ -506,7 +506,7 @@ export default function ProfilePanel() {
 
               {/* Location */}
               <div>
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Location
                 </label>
                 <input
@@ -524,7 +524,7 @@ export default function ProfilePanel() {
 
               {/* Speciality */}
               <div>
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Speciality
                 </label>
                 <input
@@ -542,7 +542,7 @@ export default function ProfilePanel() {
 
               {/* Experience */}
               <div>
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Years of Experience
                 </label>
                 <input
@@ -560,11 +560,11 @@ export default function ProfilePanel() {
 
               {/* Rate */}
               <div className="md:col-span-2">
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   Daily Rate (₹)
                 </label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 font-garamond text-base text-charcoal/50">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 font-garamond text-base text-muted">
                     ₹
                   </span>
                   <input
@@ -583,7 +583,7 @@ export default function ProfilePanel() {
 
               {/* Bio */}
               <div className="md:col-span-2">
-                <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+                <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                   About You
                 </label>
                 <textarea
@@ -605,12 +605,12 @@ export default function ProfilePanel() {
             <h3 className="font-playfair text-xl text-charcoal font-semibold mb-2">
               Recent Tourist Reviews
             </h3>
-            <p className="font-garamond text-sm text-charcoal/60 mb-5">
+            <p className="font-garamond text-sm text-muted mb-5">
               Feedback from completed bookings.
             </p>
 
             {recentReviews.length === 0 ? (
-              <p className="font-garamond text-sm text-charcoal/60">No reviews yet.</p>
+              <p className="font-garamond text-sm text-muted">No reviews yet.</p>
             ) : (
               <div className="space-y-3">
                 {recentReviews.map((review) => (
@@ -635,7 +635,7 @@ export default function ProfilePanel() {
             <h3 className="font-playfair text-xl text-charcoal font-semibold mb-2">
               Languages Spoken
             </h3>
-            <p className="font-garamond text-sm text-charcoal/60 mb-5">
+            <p className="font-garamond text-sm text-muted mb-5">
               Tourists filter guides by language. Add all languages you speak.
             </p>
 
@@ -650,7 +650,7 @@ export default function ProfilePanel() {
                   {editing && (
                     <button
                       onClick={() => removeLanguage(lang)}
-                      className="w-4 h-4 rounded-full bg-charcoal/10 flex items-center justify-center text-charcoal/50 hover:bg-terracotta/20 hover:text-terracotta cursor-pointer text-xs ml-1"
+                      className="w-4 h-4 rounded-full bg-charcoal/10 flex items-center justify-center text-muted hover:bg-terracotta/20 hover:text-terracotta cursor-pointer text-xs ml-1"
                     >
                       ×
                     </button>
@@ -702,13 +702,13 @@ export default function ProfilePanel() {
                   <p className="font-playfair text-sm text-charcoal font-semibold">
                     Deactivate Account
                   </p>
-                  <p className="font-garamond text-xs text-charcoal/50 mt-0.5">
+                  <p className="font-garamond text-xs text-muted mt-0.5">
                     Temporarily hide your profile
                   </p>
                 </div>
                 <button
                   onClick={handleDeactivate}
-                  className="border border-charcoal/20 text-charcoal/50 font-garamond text-xs uppercase tracking-wider px-4 py-2 rounded-xl hover:border-charcoal hover:text-charcoal transition-all cursor-pointer"
+                  className="border border-charcoal/20 text-muted font-garamond text-xs uppercase tracking-wider px-4 py-2 rounded-xl hover:border-charcoal hover:text-charcoal transition-all cursor-pointer"
                 >
                   Deactivate
                 </button>

@@ -93,7 +93,7 @@ export default function CertificateUpload() {
   return (
     <>
       <Navbar />
-      <div className="min-h-screen bg-cream pt-20">
+      <div className="workspace min-h-screen pt-20">
         {!uploaded ? (
           <>
             {/* HEADER */}
@@ -109,7 +109,7 @@ export default function CertificateUpload() {
                 <div className="w-12 h-px bg-sand" />
 
                 {/* Step 2 - Current */}
-                <div className="w-8 h-8 rounded-full bg-saffron text-white text-xs flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-full bg-clay text-white text-xs flex items-center justify-center font-bold">
                   2
                 </div>
 
@@ -117,20 +117,20 @@ export default function CertificateUpload() {
                 <div className="w-12 h-px bg-sand" />
 
                 {/* Step 3 - Upcoming */}
-                <div className="w-8 h-8 rounded-full bg-sand text-charcoal/30 text-xs flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-full bg-sand text-muted text-xs flex items-center justify-center font-bold">
                   3
                 </div>
               </div>
 
               {/* Step Labels */}
               <div className="flex justify-center gap-8 mt-2 mb-8">
-                <span className="font-garamond text-xs text-charcoal/50 uppercase tracking-wider">
+                <span className="font-garamond text-xs text-muted uppercase tracking-wider">
                   Account
                 </span>
-                <span className="font-garamond text-xs text-charcoal/50 uppercase tracking-wider">
+                <span className="font-garamond text-xs text-muted uppercase tracking-wider">
                   Certificate
                 </span>
-                <span className="font-garamond text-xs text-charcoal/50 uppercase tracking-wider">
+                <span className="font-garamond text-xs text-muted uppercase tracking-wider">
                   Approved
                 </span>
               </div>
@@ -139,7 +139,7 @@ export default function CertificateUpload() {
               <h1 className="font-playfair text-4xl text-charcoal font-bold mb-3">
                 Upload your certificate.
               </h1>
-              <p className="font-garamond text-base text-charcoal/60 max-w-md mx-auto">
+              <p className="font-garamond text-base text-muted max-w-md mx-auto">
                 We verify all guides using their government issued tourism license.
                 This usually takes under 24 hours.
               </p>
@@ -192,20 +192,20 @@ export default function CertificateUpload() {
                   <h3 className="font-playfair text-xl text-charcoal mb-2">
                     Drop your certificate here
                   </h3>
-                  <p className="font-garamond text-sm text-charcoal/50">
+                  <p className="font-garamond text-sm text-muted">
                     or click to browse files
                   </p>
                   <div className="flex gap-2 justify-center flex-wrap mt-4">
-                    <span className="inline-flex bg-cream font-garamond text-xs text-charcoal/50 px-3 py-1 rounded-full border border-sand">
+                    <span className="inline-flex bg-cream font-garamond text-xs text-muted px-3 py-1 rounded-full border border-sand">
                       JPG
                     </span>
-                    <span className="inline-flex bg-cream font-garamond text-xs text-charcoal/50 px-3 py-1 rounded-full border border-sand">
+                    <span className="inline-flex bg-cream font-garamond text-xs text-muted px-3 py-1 rounded-full border border-sand">
                       PNG
                     </span>
-                    <span className="inline-flex bg-cream font-garamond text-xs text-charcoal/50 px-3 py-1 rounded-full border border-sand">
+                    <span className="inline-flex bg-cream font-garamond text-xs text-muted px-3 py-1 rounded-full border border-sand">
                       PDF
                     </span>
-                    <span className="inline-flex bg-cream font-garamond text-xs text-charcoal/50 px-3 py-1 rounded-full border border-sand">
+                    <span className="inline-flex bg-cream font-garamond text-xs text-muted px-3 py-1 rounded-full border border-sand">
                       Max 5MB
                     </span>
                   </div>
@@ -216,7 +216,7 @@ export default function CertificateUpload() {
                   <h3 className="font-playfair text-lg text-charcoal font-semibold mb-1">
                     {file.name}
                   </h3>
-                  <p className="font-garamond text-sm text-charcoal/50 mb-3">
+                  <p className="font-garamond text-sm text-muted mb-3">
                     {(file.size / 1024).toFixed(0)} KB
                   </p>
                   <button
@@ -225,7 +225,7 @@ export default function CertificateUpload() {
                       setFile(null)
                       setPreview(null)
                     }}
-                    className="font-garamond text-xs text-saffron cursor-pointer hover:text-terracotta transition-colors"
+                    className="font-garamond text-xs text-clay cursor-pointer hover:text-terracotta transition-colors"
                   >
                     Change file
                   </button>
@@ -240,7 +240,7 @@ export default function CertificateUpload() {
                   <h3 className="font-playfair text-lg text-charcoal font-semibold mb-1">
                     {file.name}
                   </h3>
-                  <p className="font-garamond text-sm text-charcoal/50 mb-3">
+                  <p className="font-garamond text-sm text-muted mb-3">
                     {(file.size / 1024).toFixed(0)} KB
                   </p>
                   <button
@@ -249,7 +249,7 @@ export default function CertificateUpload() {
                       setFile(null)
                       setPreview(null)
                     }}
-                    className="font-garamond text-xs text-saffron cursor-pointer hover:text-terracotta transition-colors"
+                    className="font-garamond text-xs text-clay cursor-pointer hover:text-terracotta transition-colors"
                   >
                     Change file
                   </button>
@@ -277,7 +277,7 @@ export default function CertificateUpload() {
             <div className="text-center mt-4">
               <button
                 onClick={() => navigate('/guide-dashboard')}
-                className="font-garamond text-xs text-charcoal/40 cursor-pointer hover:text-charcoal/60 transition-colors"
+                className="font-garamond text-xs text-muted cursor-pointer hover:text-muted transition-colors"
               >
                 Skip for now. Upload later from dashboard
               </button>
@@ -298,7 +298,7 @@ export default function CertificateUpload() {
               </h1>
 
               {/* Subtitle */}
-              <p className="font-garamond text-lg text-charcoal/60 max-w-md mx-auto mb-8">
+              <p className="font-garamond text-lg text-muted max-w-md mx-auto mb-8">
                 {verificationResponse?.verification_status === 'verified'
                   ? 'Your certificate is verified. You can now go online from the guide dashboard.'
                   : 'We have received your certificate. If it was not verified automatically, please re-upload a clearer certificate or complete IITF exam registration.'}
@@ -349,7 +349,7 @@ export default function CertificateUpload() {
                   <span className="font-garamond text-sm text-charcoal/70">
                     Dashboard Access
                   </span>
-                  <span className="bg-sand text-charcoal/40 font-garamond text-xs px-3 py-1 rounded-full border border-sand">
+                  <span className="bg-sand text-muted font-garamond text-xs px-3 py-1 rounded-full border border-sand">
                     🔒 Locked
                   </span>
                 </div>

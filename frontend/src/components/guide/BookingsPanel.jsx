@@ -52,7 +52,7 @@ function ItineraryModal({ booking, onClose }) {
             <h2 className="font-playfair text-3xl text-white font-bold capitalize mb-3">
               {it.destination}
             </h2>
-            <div className="flex flex-wrap gap-4 font-garamond text-sm text-white/60">
+            <div className="flex flex-wrap gap-4 font-garamond text-sm text-white">
               {it.nights    && <span>📅 {it.nights} nights / {it.nights + 1} days</span>}
               {it.budget    && <span className="flex items-center gap-1"><FiDollarSign size={14} /> ${it.budget} budget</span>}
               {it.startDate && <span>🗓 From {new Date(it.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
@@ -91,10 +91,10 @@ function ItineraryModal({ booking, onClose }) {
                   {it.dayPlans.map((day) => (
                     <div key={day.day} className="bg-sand rounded-2xl overflow-hidden">
                       <div className={`px-5 py-3 flex items-center justify-between ${
-                        day.day % 3 === 1 ? 'bg-saffron' : day.day % 3 === 2 ? 'bg-terracotta' : 'bg-deepblue'
+                        day.day % 3 === 1 ? 'bg-teal-800' : day.day % 3 === 2 ? 'bg-terracotta' : 'bg-deepblue'
                       }`}>
                         <div>
-                          <div className="font-garamond text-xs uppercase tracking-widest text-white/70">Day {day.day}</div>
+                          <div className="font-garamond text-xs uppercase tracking-widest text-white">Day {day.day}</div>
                           <h4 className="font-playfair text-base text-white font-bold">{day.title}</h4>
                         </div>
                         {day.dayTotal > 0 && (
@@ -107,10 +107,10 @@ function ItineraryModal({ booking, onClose }) {
                             <div key={i} className="bg-cream rounded-xl px-4 py-3 flex items-start justify-between gap-2">
                               <div>
                                 <p className="font-playfair text-sm text-charcoal font-semibold">{a.name}</p>
-                                {a.timing && <p className="font-garamond text-xs text-charcoal/50 mt-0.5">🕐 {a.timing}</p>}
-                                {a.tips   && <p className="font-garamond text-xs text-saffron mt-1 italic">💡 {a.tips}</p>}
+                                {a.timing && <p className="font-garamond text-xs text-muted mt-0.5">🕐 {a.timing}</p>}
+                                {a.tips   && <p className="font-garamond text-xs text-clay mt-1 italic">💡 {a.tips}</p>}
                               </div>
-                              <div className="font-playfair text-sm text-saffron font-bold shrink-0">
+                              <div className="font-playfair text-sm text-clay font-bold shrink-0">
                                 {a.entryFee > 0 ? `$${a.entryFee}` : 'Free'}
                               </div>
                             </div>
@@ -129,9 +129,9 @@ function ItineraryModal({ booking, onClose }) {
                 {booking.touristName?.[0]?.toUpperCase()}
               </div>
               <div>
-                <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-0.5">Tourist</p>
+                <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-0.5">Tourist</p>
                 <p className="font-playfair text-base text-charcoal font-semibold">{booking.touristName}</p>
-                <p className="font-garamond text-xs text-charcoal/50">{booking.date} · {booking.location}</p>
+                <p className="font-garamond text-xs text-muted">{booking.date} · {booking.location}</p>
               </div>
             </div>
           </div>
@@ -144,12 +144,12 @@ function ItineraryModal({ booking, onClose }) {
 function BookingMeta({ booking }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm font-garamond text-charcoal/75">
-      <p><span className="text-charcoal/50">Date:</span> {booking.date}</p>
-      <p><span className="text-charcoal/50">Time:</span> {booking.time}</p>
-      <p><span className="text-charcoal/50">Duration:</span> {booking.duration}</p>
-      <p className="col-span-2 md:col-span-1"><span className="text-charcoal/50">Location:</span> {booking.location}</p>
-      <p><span className="text-charcoal/50">Price:</span> INR {booking.price}</p>
-      {booking.notes && <p><span className="text-charcoal/50">Notes:</span> {booking.notes}</p>}
+      <p><span className="text-muted">Date:</span> {booking.date}</p>
+      <p><span className="text-muted">Time:</span> {booking.time}</p>
+      <p><span className="text-muted">Duration:</span> {booking.duration}</p>
+      <p className="col-span-2 md:col-span-1"><span className="text-muted">Location:</span> {booking.location}</p>
+      <p><span className="text-muted">Price:</span> INR {booking.price}</p>
+      {booking.notes && <p><span className="text-muted">Notes:</span> {booking.notes}</p>}
     </div>
   )
 }
@@ -229,11 +229,11 @@ export default function BookingsPanel({ onOpenChat }) {
       {/* Pending Requests */}
       <section className="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
         <h2 className="font-playfair text-2xl text-charcoal font-semibold">Booking Requests</h2>
-        <p className="font-garamond text-charcoal/60 mt-1">Accept or reject requests from tourists.</p>
-        {loading && <p className="mt-4 text-charcoal/60 font-garamond">Loading requests...</p>}
+        <p className="font-garamond text-muted mt-1">Accept or reject requests from tourists.</p>
+        {loading && <p className="mt-4 text-muted font-garamond">Loading requests...</p>}
         {error   && <p className="mt-4 text-red-600 font-garamond">{error}</p>}
         {!loading && pendingRequests.length === 0 && (
-          <p className="mt-4 text-charcoal/60 font-garamond">No pending requests.</p>
+          <p className="mt-4 text-muted font-garamond">No pending requests.</p>
         )}
         <div className="mt-5 space-y-4">
           {pendingRequests.map(booking => (
@@ -249,15 +249,15 @@ export default function BookingsPanel({ onOpenChat }) {
               {/* Itinerary badge */}
               {booking.sharedItinerary?.destination && (
                 <div className="mt-3 bg-sand rounded-xl px-4 py-2.5 flex items-center gap-2">
-                  <FiMap size={14} className="text-saffron shrink-0" />
+                  <FiMap size={14} className="text-clay shrink-0" />
                   <div className="flex-1">
-                    <p className="font-garamond text-xs text-charcoal/50 uppercase tracking-widest">Shared Itinerary</p>
+                    <p className="font-garamond text-xs text-muted uppercase tracking-widest">Shared Itinerary</p>
                     <p className="font-playfair text-sm text-charcoal font-semibold capitalize">
                       {booking.sharedItinerary.destination} · {booking.sharedItinerary.nights} nights
                     </p>
                   </div>
                   <button onClick={() => setViewItinerary(booking)}
-                    className="font-garamond text-xs text-saffron underline hover:text-charcoal transition-colors">
+                    className="font-garamond text-xs text-clay underline hover:text-charcoal transition-colors">
                     View Details →
                   </button>
                 </div>
@@ -281,9 +281,9 @@ export default function BookingsPanel({ onOpenChat }) {
       {/* Upcoming (Confirmed) */}
       <section className="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
         <h2 className="font-playfair text-2xl text-charcoal font-semibold">Upcoming Bookings</h2>
-        <p className="font-garamond text-charcoal/60 mt-1">Confirmed bookings ready to serve.</p>
+        <p className="font-garamond text-muted mt-1">Confirmed bookings ready to serve.</p>
         {upcomingBookings.length === 0 ? (
-          <p className="mt-4 text-charcoal/60 font-garamond">No upcoming confirmed bookings.</p>
+          <p className="mt-4 text-muted font-garamond">No upcoming confirmed bookings.</p>
         ) : (
           <div className="mt-5 space-y-4">
             {upcomingBookings.map(booking => (
@@ -306,15 +306,15 @@ export default function BookingsPanel({ onOpenChat }) {
                 {/* Itinerary badge */}
                 {booking.sharedItinerary?.destination && (
                   <div className="mb-4 bg-sand rounded-xl px-4 py-2.5 flex items-center gap-2">
-                    <FiMap size={14} className="text-saffron shrink-0" />
+                    <FiMap size={14} className="text-clay shrink-0" />
                     <div className="flex-1">
-                      <p className="font-garamond text-xs text-charcoal/50 uppercase tracking-widest">Tourist's Itinerary</p>
+                      <p className="font-garamond text-xs text-muted uppercase tracking-widest">Tourist's Itinerary</p>
                       <p className="font-playfair text-sm text-charcoal font-semibold capitalize">
                         {booking.sharedItinerary.destination} · {booking.sharedItinerary.nights} nights
                       </p>
                     </div>
                     <button onClick={() => setViewItinerary(booking)}
-                      className="font-garamond text-xs text-saffron underline hover:text-charcoal transition-colors">
+                      className="font-garamond text-xs text-clay underline hover:text-charcoal transition-colors">
                       View Full Plan →
                     </button>
                   </div>
@@ -340,31 +340,31 @@ export default function BookingsPanel({ onOpenChat }) {
       {/* History */}
       <section className="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
         <h2 className="font-playfair text-2xl text-charcoal font-semibold">Status Updates</h2>
-        <p className="font-garamond text-charcoal/60 mt-1">Rejected and completed records.</p>
+        <p className="font-garamond text-muted mt-1">Rejected and completed records.</p>
         {historyBookings.length === 0 ? (
-          <p className="mt-4 text-charcoal/60 font-garamond">No completed or rejected bookings yet.</p>
+          <p className="mt-4 text-muted font-garamond">No completed or rejected bookings yet.</p>
         ) : (
           <div className="mt-4 space-y-3">
             {historyBookings.map(booking => (
               <div key={booking._id} className="bg-white rounded-xl border border-slate-100 shadow-sm p-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="font-playfair text-lg text-charcoal">{booking.touristName}</p>
-                  <p className="font-garamond text-charcoal/60 text-sm">{booking.date} • {booking.location}</p>
+                  <p className="font-garamond text-muted text-sm">{booking.date} • {booking.location}</p>
                   {booking.status === 'completed' && (
                     <div className="mt-1">
                       {bookingReviews[booking._id] ? (
                         <div className="flex items-center gap-2">
                           <RatingStars rating={bookingReviews[booking._id].rating} />
                           {bookingReviews[booking._id].review_text ? (
-                            <p className="font-garamond text-xs text-charcoal/55 line-clamp-1">
+                            <p className="font-garamond text-xs text-muted line-clamp-1">
                               {bookingReviews[booking._id].review_text}
                             </p>
                           ) : (
-                            <p className="font-garamond text-xs text-charcoal/45 italic">No written review</p>
+                            <p className="font-garamond text-xs text-muted italic">No written review</p>
                           )}
                         </div>
                       ) : (
-                        <p className="font-garamond text-xs text-charcoal/45">No review yet</p>
+                        <p className="font-garamond text-xs text-muted">No review yet</p>
                       )}
                     </div>
                   )}
@@ -372,7 +372,7 @@ export default function BookingsPanel({ onOpenChat }) {
                 <div className="flex items-center gap-3">
                   {booking.sharedItinerary?.destination && (
                     <button onClick={() => setViewItinerary(booking)}
-                      className="font-garamond text-xs text-saffron underline">
+                      className="font-garamond text-xs text-clay underline">
                       View Itinerary
                     </button>
                   )}

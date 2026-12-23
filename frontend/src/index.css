@@ -8,6 +8,8 @@
 }
 
 @theme {
+  --color-muted: #58585a;
+  --color-clay: #a33f29;
   --color-cream: #F5EFE6;
   --color-coral: #D96C54;
   --color-rain: #A8B2AE;
@@ -81,4 +83,38 @@ html::-webkit-scrollbar {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #C84B31;
+}
+/* Keep the warmer, higher-contrast surfaces local to the app. */
+.workspace {
+  --color-cream: #f8f6f1;
+  --color-sand: #fff;
+  --color-terracotta: #ac422b;
+  color: var(--color-charcoal);
+  background: var(--color-cream);
+}
+
+.workspace :where(.border-sand, .border-cream) {
+  border-color: #dedbd3;
+}
+
+.workspace :is(input, select, textarea):is(.border-sand, .border-cream) {
+  border-color: #a6a39d;
+}
+
+.workspace :is(input, textarea)::placeholder {
+  color: #636569;
+}
+
+.workspace :focus-visible {
+  outline: 3px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+.workspace :where(button:enabled, select) {
+  cursor: pointer;
+}
+
+.workspace ::selection {
+  background: var(--color-peach);
+  color: var(--color-charcoal);
 }

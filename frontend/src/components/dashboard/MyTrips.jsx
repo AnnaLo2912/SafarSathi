@@ -86,16 +86,16 @@ function HotelCard({ hotel, destination }) {
         <h4 className="font-playfair text-lg text-charcoal font-bold mb-1">{hotel.name}</h4>
         <div className="font-playfair text-2xl text-charcoal font-bold mb-1">
           ${hotel.pricePerNight}
-          <span className="font-garamond text-sm text-charcoal/50 font-normal">/night</span>
+          <span className="font-garamond text-sm text-muted font-normal">/night</span>
         </div>
         {hotel.priceINR && (
-          <div className="font-garamond text-sm text-charcoal/50 mb-3">
+          <div className="font-garamond text-sm text-muted mb-3">
             ₹{hotel.priceINR?.toLocaleString('en-IN')}/night
           </div>
         )}
         <div className="flex flex-wrap gap-1.5">
           {hotel.amenities?.map((a, ai) => (
-            <span key={ai} className="bg-cream font-garamond text-xs text-charcoal/60 px-2 py-1 rounded-full">
+            <span key={ai} className="bg-cream font-garamond text-xs text-muted px-2 py-1 rounded-full">
               {a}
             </span>
           ))}
@@ -144,7 +144,7 @@ function AttractionCard({ attraction, destination }) {
           {attraction.name}
         </h5>
         {attraction.entryFeeINR > 0 && (
-          <div className="font-garamond text-base text-charcoal/60 font-semibold mb-3">
+          <div className="font-garamond text-base text-muted font-semibold mb-3">
             ₹{attraction.entryFeeINR}
           </div>
         )}
@@ -156,7 +156,7 @@ function AttractionCard({ attraction, destination }) {
               {attraction.category}
             </span>
           )}
-          <span className="font-garamond text-sm text-charcoal/50">⏱ 1-2 hrs</span>
+          <span className="font-garamond text-sm text-muted">⏱ 1-2 hrs</span>
         </div>
 
         {/* Description + Tip — flex-1 pushes Maps button to bottom */}
@@ -214,13 +214,13 @@ function TripCard({ trip, onViewDetails, onDelete }) {
           </div>
         )}
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
 
         {/* Status badge */}
         <div className={`absolute top-3 right-3 font-garamond text-xs px-3 py-1 rounded-full backdrop-blur-sm
           ${trip.status === 'saved'
-            ? 'bg-green-500/30 text-green-300 border border-green-400/30'
-            : 'bg-saffron/30 text-saffron border border-saffron/30'
+            ? 'bg-green-50 text-green-900'
+            : 'bg-cream text-clay'
           }`}
         >
           {trip.status === 'saved' ? '✅ Saved' : '📝 Draft'}
@@ -231,7 +231,7 @@ function TripCard({ trip, onViewDetails, onDelete }) {
           <h3 className="font-playfair text-xl text-white font-bold capitalize drop-shadow-lg">
             {trip.destination}
           </h3>
-          <div className="flex items-center gap-3 font-garamond text-xs text-white/60">
+          <div className="flex items-center gap-3 font-garamond text-xs text-white">
             <span>📅 {trip.duration} nights</span>
             <span className="flex items-center gap-1">
               <FiDollarSign size={12} /> ${trip.budget}
@@ -246,7 +246,7 @@ function TripCard({ trip, onViewDetails, onDelete }) {
           <span>
             {trip.tripStyle === 'budget' ? <FiPackage size={18} /> : trip.tripStyle === 'comfort' ? <FiHome size={18} /> : <FiAward size={18} />}
           </span>
-          <span className="font-garamond text-sm text-charcoal/60 capitalize">
+          <span className="font-garamond text-sm text-muted capitalize">
             {trip.tripStyle} trip
           </span>
         </div>
@@ -260,14 +260,14 @@ function TripCard({ trip, onViewDetails, onDelete }) {
         {trip.highlights?.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
             {trip.highlights.slice(0, 3).map((h, i) => (
-              <span key={i} className="bg-cream font-garamond text-xs text-charcoal/60 px-3 py-1 rounded-full">
+              <span key={i} className="bg-cream font-garamond text-xs text-muted px-3 py-1 rounded-full">
                 {h}
               </span>
             ))}
           </div>
         )}
 
-        <div className="font-garamond text-xs text-charcoal/40 mb-5">
+        <div className="font-garamond text-xs text-muted mb-5">
           🕐 {new Date(trip.createdAt).toLocaleDateString('en-IN', {
             day: 'numeric', month: 'short', year: 'numeric'
           })}
@@ -413,7 +413,7 @@ function TripDetailModal({ trip, onClose }) {
             <h2 className="font-playfair text-4xl text-white font-bold capitalize mb-3">
               {trip.destination}
             </h2>
-            <div className="flex flex-wrap gap-4 font-garamond text-sm text-white/70">
+            <div className="flex flex-wrap gap-4 font-garamond text-sm text-white">
               <span>📅 {trip.duration} nights / {trip.duration + 1} days</span>
               <span className="flex items-center gap-1"><FiDollarSign size={14} /> ${trip.budget} budget</span>
               <span className="flex items-center gap-1"><FiUser size={14} /> {trip.travelers || 1} traveler{trip.travelers > 1 ? 's' : ''}</span>
@@ -459,7 +459,7 @@ function TripDetailModal({ trip, onClose }) {
                     🌤 Weather Forecast
                   </h3>
                   {isLoading && (
-                    <div className="font-garamond text-xs text-charcoal/40 bg-sand px-4 py-2 rounded-full animate-pulse">
+                    <div className="font-garamond text-xs text-muted bg-sand px-4 py-2 rounded-full animate-pulse">
                       Fetching latest weather...
                     </div>
                   )}
@@ -469,7 +469,7 @@ function TripDetailModal({ trip, onClose }) {
                     </div>
                   )}
                   {!isLoading && weatherType === 'historical' && (
-                    <div className="font-garamond text-xs text-charcoal/50 bg-sand px-4 py-2 rounded-full border border-sand">
+                    <div className="font-garamond text-xs text-muted bg-sand px-4 py-2 rounded-full border border-sand">
                       📊 Based on last year's data — actual may vary
                     </div>
                   )}
@@ -490,7 +490,7 @@ function TripDetailModal({ trip, onClose }) {
                   <div className="flex gap-4 overflow-x-auto pb-2">
                     {displayWeather.map((w, i) => (
                       <div key={i} className="bg-sand rounded-2xl p-4 text-center min-w-[100px]">
-                        <div className="font-garamond text-xs text-charcoal/50 mb-2">
+                        <div className="font-garamond text-xs text-muted mb-2">
                           {(() => {
                             const [y, m, d] = w.date.toString().split('T')[0].split('-')
                             return new Date(+y, +m - 1, +d).toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' })
@@ -500,7 +500,7 @@ function TripDetailModal({ trip, onClose }) {
                           {w.condition === 'Sunny/Clear' ? '☀️' : w.condition === 'Rainy/Drizzle' ? '🌧️' : w.condition === 'Snowy' ? '❄️' : '⛈️'}
                         </div>
                         <div className="font-playfair text-lg text-charcoal font-bold">{Math.round(w.tempMax)}°C</div>
-                        <div className="font-garamond text-xs text-charcoal/40">{Math.round(w.tempMin)}°C</div>
+                        <div className="font-garamond text-xs text-muted">{Math.round(w.tempMin)}°C</div>
                       </div>
                     ))}
                   </div>
@@ -530,10 +530,10 @@ function TripDetailModal({ trip, onClose }) {
                     <div key={day.day} className="bg-sand rounded-2xl overflow-hidden">
                       {/* Day Header */}
                       <div className={`px-6 py-4 flex items-center justify-between
-                        ${day.day % 3 === 1 ? 'bg-saffron' : day.day % 3 === 2 ? 'bg-terracotta' : 'bg-deepblue'}`}
+                        ${day.day % 3 === 1 ? 'bg-teal-800' : day.day % 3 === 2 ? 'bg-terracotta' : 'bg-deepblue'}`}
                       >
                         <div>
-                          <div className="font-garamond text-xs uppercase tracking-widest text-white/70">
+                          <div className="font-garamond text-xs uppercase tracking-widest text-white">
                             Day {day.day}{dayDate ? ` · ${dayDate}` : ''}
                           </div>
                           <h4 className="font-playfair text-lg text-white font-bold">
@@ -542,7 +542,7 @@ function TripDetailModal({ trip, onClose }) {
                         </div>
                         {day.dayTotal > 0 && (
                           <div className="text-right">
-                            <div className="font-garamond text-xs text-white/60">Est. cost</div>
+                            <div className="font-garamond text-xs text-white">Est. cost</div>
                             <div className="font-playfair text-lg text-white font-bold">${day.dayTotal}</div>
                           </div>
                         )}
@@ -563,7 +563,7 @@ function TripDetailModal({ trip, onClose }) {
                         {/* Meals */}
                         {day.meals && (
                           <div className="mb-4">
-                            <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-3">🍽 Meals</div>
+                            <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-3">🍽 Meals</div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                               {['breakfast', 'lunch', 'dinner'].map((meal) =>
                                 day.meals[meal] ? (
@@ -572,10 +572,10 @@ function TripDetailModal({ trip, onClose }) {
                                       {meal === 'breakfast' ? '🌅' : meal === 'lunch' ? '☀️' : '🌙'}
                                     </span>
                                     <div className="flex-1 min-w-0">
-                                      <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-0.5 capitalize">{meal}</div>
+                                      <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-0.5 capitalize">{meal}</div>
                                       <div className="font-playfair text-base text-charcoal font-semibold truncate">{day.meals[meal].name}</div>
                                     </div>
-                                    <div className="font-playfair text-base text-saffron font-bold shrink-0">
+                                    <div className="font-playfair text-base text-clay font-bold shrink-0">
                                       ${day.meals[meal].cost}
                                     </div>
                                   </div>
@@ -590,11 +590,11 @@ function TripDetailModal({ trip, onClose }) {
                           <div className="bg-cream rounded-2xl px-5 py-4 flex items-center gap-4">
                             <span className="text-2xl shrink-0">🚗</span>
                             <div className="flex-1">
-                              <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-0.5">Transport</div>
+                              <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-0.5">Transport</div>
                               <div className="font-playfair text-base text-charcoal font-semibold">{day.transport.mode}</div>
                             </div>
                             {day.transport.costINR > 0 && (
-                              <div className="font-playfair text-base text-charcoal/60 font-semibold shrink-0">
+                              <div className="font-playfair text-base text-muted font-semibold shrink-0">
                                 ₹{day.transport.costINR}
                               </div>
                             )}
@@ -651,7 +651,7 @@ function TripDetailModal({ trip, onClose }) {
                   ))}
                   <div className="flex justify-between pt-3 border-t border-cream">
                     <span className="font-garamond text-base text-charcoal font-semibold">Total</span>
-                    <span className="font-playfair text-xl text-saffron font-bold">
+                    <span className="font-playfair text-xl text-clay font-bold">
                       ${trip.budgetBreakdown.total}
                     </span>
                   </div>
@@ -668,7 +668,7 @@ function TripDetailModal({ trip, onClose }) {
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {trip.packingList.map((item, i) => (
                     <div key={i} className="flex items-start gap-2 font-garamond text-sm text-charcoal/70">
-                      <span className="text-saffron shrink-0 mt-0.5">✓</span>
+                      <span className="text-clay shrink-0 mt-0.5">✓</span>
                       {item}
                     </div>
                   ))}
@@ -685,7 +685,7 @@ function TripDetailModal({ trip, onClose }) {
                 <div className="space-y-3">
                   {trip.travelTips.map((tip, i) => (
                     <div key={i} className="flex items-start gap-3 font-garamond text-sm text-charcoal/70">
-                      <span className="text-saffron shrink-0 mt-0.5">→</span>
+                      <span className="text-clay shrink-0 mt-0.5">→</span>
                       {tip}
                     </div>
                   ))}
@@ -782,7 +782,7 @@ export default function MyTrips() {
     return (
       <div className="py-20 text-center">
         <div className="inline-block animate-spin text-5xl mb-4">🌏</div>
-        <p className="font-garamond text-charcoal/60 text-lg">Loading your trips...</p>
+        <p className="font-garamond text-muted text-lg">Loading your trips...</p>
       </div>
     )
   }
@@ -793,7 +793,7 @@ export default function MyTrips() {
       <div className="py-20 text-center">
         <div className="text-5xl mb-4">😕</div>
         <p className="font-garamond text-red-500 mb-4">{error}</p>
-        <button onClick={fetchMyTrips} className="font-garamond text-sm text-saffron underline">
+        <button onClick={fetchMyTrips} className="font-garamond text-sm text-clay underline">
           Try again
         </button>
       </div>
@@ -808,7 +808,7 @@ export default function MyTrips() {
         <h3 className="font-playfair text-2xl text-charcoal font-bold mb-2">
           No saved trips yet
         </h3>
-        <p className="font-garamond text-charcoal/60 mb-6">
+        <p className="font-garamond text-muted mb-6">
           Go to Trip Planner, generate an itinerary and save it!
         </p>
       </div>
@@ -837,7 +837,7 @@ export default function MyTrips() {
               My Saved Trips
             </h2>
           </div>
-          <div className="bg-sand font-garamond text-sm text-charcoal/60 px-4 py-2 rounded-full">
+          <div className="bg-sand font-garamond text-sm text-muted px-4 py-2 rounded-full">
             {trips.length} trip{trips.length !== 1 ? 's' : ''} saved
           </div>
         </div>

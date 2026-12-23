@@ -53,11 +53,11 @@ function HeroBanner({ itinerary }) {
       <div className="absolute inset-0 bg-charcoal transition-all duration-700"
         style={heroImg ? { backgroundImage: `url(${heroImg})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}} />
       {!heroImg && <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal animate-pulse" />}
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/20" />
       <div className="absolute bottom-0 left-0 right-0 p-8">
         <div className="font-garamond text-xs uppercase tracking-widest text-saffron mb-2">✦ AI Generated Itinerary</div>
         <h2 className="font-playfair text-4xl md:text-5xl text-white font-bold mb-3">{itinerary.destination}</h2>
-        <div className="flex flex-wrap items-center gap-4 font-garamond text-sm text-white/70">
+        <div className="flex flex-wrap items-center gap-4 font-garamond text-sm text-white">
           <span>📅 {itinerary.duration}</span>
           {itinerary.startDate && itinerary.endDate && (
             <span>🗓 {new Date(itinerary.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} → {itinerary.endDate}</span>
@@ -80,18 +80,18 @@ function DayCard({ day, destination, currencySymbol, exchangeRate }) {
     <div className="bg-sand rounded-3xl overflow-hidden">
       <div className={`${day.themeColor} px-8 py-4 flex items-center justify-between`}>
         <div>
-          <div className="font-garamond text-xs uppercase tracking-widest text-white/70">
+          <div className="font-garamond text-xs uppercase tracking-widest text-white">
             Day {day.day}{day.dayDate ? ` · ${day.dayDate}` : ''}
           </div>
           <h4 className="font-playfair text-xl text-white font-bold">{day.title}</h4>
         </div>
         {day.dayTotal > 0 && (
           <div className="text-right">
-            <div className="font-garamond text-xs text-white/60">Est. cost</div>
+            <div className="font-garamond text-xs text-white">Est. cost</div>
             <div className="font-playfair text-lg text-white font-bold">
               {currencySymbol}{day.dayTotal}
             </div>
-            <div className="font-garamond text-xs text-white/50">₹{Math.round(day.dayTotal * (currencySymbol === '₹' ? 1 : exchangeRate))}</div>
+            <div className="font-garamond text-xs text-white">₹{Math.round(day.dayTotal * (currencySymbol === '₹' ? 1 : exchangeRate))}</div>
           </div>
         )}
       </div>
@@ -113,24 +113,24 @@ function DayCard({ day, destination, currencySymbol, exchangeRate }) {
 
         {day.meals && (
           <div className="mb-4">
-            <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-3">🍽 Meals</div>
+            <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-3">🍽 Meals</div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {['breakfast', 'lunch', 'dinner'].map(meal =>
                 day.meals[meal] ? (
                   <div key={meal} className="bg-cream rounded-2xl px-5 py-4 flex items-center gap-4">
                     <span className="text-2xl shrink-0">{meal === 'breakfast' ? '🌅' : meal === 'lunch' ? '☀️' : '🌙'}</span>
                     <div className="flex-1 min-w-0">
-                      <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-0.5 capitalize">{meal}</div>
+                      <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-0.5 capitalize">{meal}</div>
                       <div className="font-playfair text-base text-charcoal font-semibold truncate">{day.meals[meal].name}</div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="font-playfair text-base text-saffron font-bold">
+                      <div className="font-playfair text-base text-clay font-bold">
                         {currencySymbol === '₹'
                           ? `₹${Math.round((day.meals[meal].costINR || day.meals[meal].cost * 83))}`
                           : `${currencySymbol}${day.meals[meal].cost.toFixed(2)}`}
                       </div>
                       {currencySymbol !== '₹' && (
-                        <div className="font-garamond text-xs text-charcoal/40">₹{Math.round(day.meals[meal].cost * (exchangeRate || 83))}</div>
+                        <div className="font-garamond text-xs text-muted">₹{Math.round(day.meals[meal].cost * (exchangeRate || 83))}</div>
                       )}
                     </div>
                   </div>
@@ -144,13 +144,13 @@ function DayCard({ day, destination, currencySymbol, exchangeRate }) {
           <div className="bg-cream rounded-2xl px-5 py-4 flex items-center gap-4">
             <span className="text-2xl shrink-0">🚗</span>
             <div className="flex-1">
-              <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-0.5">Transport</div>
+              <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-0.5">Transport</div>
               <div className="font-playfair text-base text-charcoal font-semibold">{day.transport.mode}</div>
             </div>
             {day.transport.costINR > 0 && (
               <div className="text-right shrink-0">
-                <div className="font-playfair text-base text-charcoal/60 font-semibold">₹{day.transport.costINR}</div>
-                <div className="font-garamond text-xs text-charcoal/40">{currencySymbol}{(day.transport.costINR / (exchangeRate || 83)).toFixed(2)}</div>
+                <div className="font-playfair text-base text-muted font-semibold">₹{day.transport.costINR}</div>
+                <div className="font-garamond text-xs text-muted">{currencySymbol}{(day.transport.costINR / (exchangeRate || 83)).toFixed(2)}</div>
               </div>
             )}
           </div>
@@ -190,11 +190,11 @@ function ActivityRow({ activity, destination, currencySymbol, exchangeRate }) {
       <div className="px-5 py-5 flex flex-col flex-1">
         <h5 className="font-playfair text-lg text-charcoal font-bold leading-snug mb-1">{activity.name}</h5>
         {activity.costINR !== 'Free' && (
-          <div className="font-garamond text-base text-charcoal/60 font-semibold mb-3">{activity.costINR}</div>
+          <div className="font-garamond text-base text-muted font-semibold mb-3">{activity.costINR}</div>
         )}
         <div className="flex items-center gap-2 mb-4 flex-wrap">
           <span className="font-garamond text-sm font-semibold text-charcoal/70 bg-sand px-3 py-1 rounded-full">{activity.type}</span>
-          <span className="font-garamond text-sm text-charcoal/50 flex items-center gap-1">⏱ {activity.duration}</span>
+          <span className="font-garamond text-sm text-muted flex items-center gap-1">⏱ {activity.duration}</span>
         </div>
         <div className="flex-1">
           {activity.tip && (
@@ -245,12 +245,12 @@ function HotelCard({ hotel, currencySymbol, exchangeRate }) {
       <div className="p-6 flex flex-col flex-1">
         <div className="flex items-start justify-between mb-1">
           <h3 className="font-playfair text-xl text-charcoal font-bold">{hotel.name}</h3>
-          <div className="font-garamond text-sm text-saffron">{'⭐'.repeat(hotel.stars)}</div>
+          <div className="font-garamond text-sm text-clay">{'⭐'.repeat(hotel.stars)}</div>
         </div>
-        <div className="font-garamond text-sm text-charcoal/60 mb-3 flex items-center gap-2"><FiMapPin size={16} /> {hotel.location}</div>
+        <div className="font-garamond text-sm text-muted mb-3 flex items-center gap-2"><FiMapPin size={16} /> {hotel.location}</div>
         <div className="mb-1">
-          <div className="font-playfair text-2xl text-charcoal font-bold">{priceDisplay}<span className="font-garamond text-sm text-charcoal/50 font-normal">/night</span></div>
-          {hotel.priceINR && currencySymbol !== '₹' && <div className="font-garamond text-sm text-charcoal/50">{hotel.priceINR}/night</div>}
+          <div className="font-playfair text-2xl text-charcoal font-bold">{priceDisplay}<span className="font-garamond text-sm text-muted font-normal">/night</span></div>
+          {hotel.priceINR && currencySymbol !== '₹' && <div className="font-garamond text-sm text-muted">{hotel.priceINR}/night</div>}
         </div>
         <div className="flex flex-wrap gap-2 mb-5 mt-3">
           {hotel.perks.map((perk, i) => (
@@ -327,13 +327,13 @@ function CustomItineraryBuilder({ currentUser }) {
         <h3 className="font-playfair text-xl text-charcoal font-bold mb-4">Build Your Own Itinerary</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Destination *</label>
+            <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Destination *</label>
             <input type="text" placeholder="e.g. Jaipur, Varanasi, Kerala..."
               value={destination} onChange={e => setDestination(e.target.value)}
               className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors" />
           </div>
           <div>
-            <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Start Date (optional)</label>
+            <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Start Date (optional)</label>
             <input type="date" value={startDate} min={new Date().toISOString().split('T')[0]}
               onChange={e => setStartDate(e.target.value)}
               className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors" />
@@ -344,17 +344,17 @@ function CustomItineraryBuilder({ currentUser }) {
       {/* Days */}
       {days.map((day, dayIdx) => (
         <div key={day.id} className="bg-sand rounded-3xl overflow-hidden">
-          <div className={`px-6 py-4 flex items-center justify-between ${['bg-saffron', 'bg-terracotta', 'bg-deepblue'][dayIdx % 3]}`}>
+          <div className={`px-6 py-4 flex items-center justify-between ${['bg-teal-800', 'bg-terracotta', 'bg-deepblue'][dayIdx % 3]}`}>
             <div className="flex-1">
-              <div className="font-garamond text-xs uppercase tracking-widest text-white/70 mb-1">
+              <div className="font-garamond text-xs uppercase tracking-widest text-white mb-1">
                 Day {day.id}{startDate ? ` · ${(() => { const d = new Date(startDate); d.setDate(d.getDate() + dayIdx); return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) })()}` : ''}
               </div>
               <input type="text" placeholder="Day theme e.g. Heritage Walk"
                 value={day.title} onChange={e => updateDay(day.id, 'title', e.target.value)}
-                className="bg-transparent border-b border-white/30 text-white font-playfair text-xl font-bold placeholder:text-white/40 focus:outline-none focus:border-white w-full" />
+                className="bg-transparent border-b border-white/30 text-white font-playfair text-xl font-bold placeholder:text-white focus:outline-none focus:border-white w-full" />
             </div>
             {days.length > 1 && (
-              <button onClick={() => removeDay(day.id)} className="text-white/60 hover:text-white ml-4 text-xl font-bold shrink-0">✕</button>
+              <button onClick={() => removeDay(day.id)} className="text-white hover:text-white ml-4 text-xl font-bold shrink-0">✕</button>
             )}
           </div>
 
@@ -390,7 +390,7 @@ function CustomItineraryBuilder({ currentUser }) {
               </div>
             ))}
             <button onClick={() => addActivity(day.id)}
-              className="w-full border-2 border-dashed border-sand hover:border-saffron font-garamond text-sm text-charcoal/50 hover:text-saffron py-3 rounded-2xl transition-all duration-200">
+              className="w-full border-2 border-dashed border-sand hover:border-saffron font-garamond text-sm text-muted hover:text-clay py-3 rounded-2xl transition-all duration-200">
               + Add Activity
             </button>
           </div>
@@ -398,7 +398,7 @@ function CustomItineraryBuilder({ currentUser }) {
       ))}
 
       <button onClick={addDay}
-        className="w-full border-2 border-dashed border-sand hover:border-saffron font-garamond text-sm text-charcoal/50 hover:text-saffron py-4 rounded-3xl transition-all duration-200">
+        className="w-full border-2 border-dashed border-sand hover:border-saffron font-garamond text-sm text-muted hover:text-clay py-4 rounded-3xl transition-all duration-200">
         + Add Day
       </button>
 
@@ -415,7 +415,7 @@ function CustomItineraryBuilder({ currentUser }) {
         </button>
       ) : (
         <div className="bg-sand rounded-2xl p-4 text-center">
-          <p className="font-garamond text-sm text-charcoal/50">💡 <a href="/login" className="underline text-saffron">Login</a> to save your custom itinerary to My Trips</p>
+          <p className="font-garamond text-sm text-muted">💡 <a href="/login" className="underline text-clay">Login</a> to save your custom itinerary to My Trips</p>
         </div>
       )}
     </div>
@@ -521,15 +521,15 @@ function EditItineraryModal({ itinerary, rawTripId, currentUser, onClose, onSave
           </div>
 
           <div className="p-8 space-y-6">
-            <p className="font-garamond text-sm text-charcoal/60">Edit day titles and activities. Changes will be saved to your trip.</p>
+            <p className="font-garamond text-sm text-muted">Edit day titles and activities. Changes will be saved to your trip.</p>
 
             {error && <div className="bg-red-50 border border-red-200 text-red-600 font-garamond text-sm px-4 py-3 rounded-xl">❌ {error}</div>}
 
             {days.map((day, dayIdx) => (
               <div key={day.id} className="bg-sand rounded-2xl overflow-hidden">
                 {/* Day header */}
-                <div className={`px-6 py-4 ${['bg-saffron', 'bg-terracotta', 'bg-deepblue'][dayIdx % 3]}`}>
-                  <p className="font-garamond text-xs uppercase tracking-widest text-white/70 mb-1">Day {day.id}</p>
+                <div className={`px-6 py-4 ${['bg-teal-800', 'bg-terracotta', 'bg-deepblue'][dayIdx % 3]}`}>
+                  <p className="font-garamond text-xs uppercase tracking-widest text-white mb-1">Day {day.id}</p>
                   <input type="text" value={day.title} onChange={e => updateDay(day.id, e.target.value)}
                     className="bg-transparent border-b border-white/30 text-white font-playfair text-xl font-bold focus:outline-none focus:border-white w-full" />
                 </div>
@@ -557,7 +557,7 @@ function EditItineraryModal({ itinerary, rawTripId, currentUser, onClose, onSave
                     </div>
                   ))}
                   <button onClick={() => addAct(day.id)}
-                    className="w-full border-2 border-dashed border-sand hover:border-saffron font-garamond text-sm text-charcoal/50 hover:text-saffron py-2.5 rounded-xl transition-all">
+                    className="w-full border-2 border-dashed border-sand hover:border-saffron font-garamond text-sm text-muted hover:text-clay py-2.5 rounded-xl transition-all">
                     + Add Activity
                   </button>
                 </div>
@@ -674,7 +674,7 @@ export default function TripPlanner() {
             day:        day.day,
             dayDate,
             title:      day.title,
-            themeColor: ['bg-saffron', 'bg-terracotta', 'bg-deepblue'][(day.day - 1) % 3],
+            themeColor: ['bg-teal-800', 'bg-terracotta', 'bg-deepblue'][(day.day - 1) % 3],
             activities: (day.attractions || []).map(a => ({
               time:     a.timing   || '10:00 AM',
               name:     a.name,
@@ -699,7 +699,7 @@ export default function TripPlanner() {
           location:   trip.destination,
           perks:      h.amenities || [],
           badge:      i === 0 ? 'Best Value' : i === 1 ? 'Luxury Pick' : 'Budget Pick',
-          badgeColor: i === 0 ? 'bg-saffron'  : i === 1 ? 'bg-terracotta' : 'bg-green-600',
+          badgeColor: i === 0 ? 'bg-teal-800'  : i === 1 ? 'bg-terracotta' : 'bg-green-600',
         })),
 
         budgetBreakdown: trip.budgetBreakdown ? [
@@ -744,18 +744,18 @@ export default function TripPlanner() {
           <h2 className="font-playfair text-5xl md:text-6xl text-charcoal font-bold italic">Plan your perfect</h2>
         </div>
         <div className="text-center mb-10">
-          <h2 className="font-playfair text-5xl md:text-6xl text-saffron font-bold italic">Indian journey.</h2>
+          <h2 className="font-playfair text-5xl md:text-6xl text-clay font-bold italic">Indian journey.</h2>
         </div>
 
         {/* Mode toggle */}
         <div className="flex justify-center mb-8">
           <div className="bg-sand rounded-2xl p-1.5 flex gap-1">
             <button onClick={() => setMode('ai')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-garamond text-sm font-semibold transition-all duration-200 ${mode === 'ai' ? 'bg-charcoal text-cream shadow-sm' : 'text-charcoal/60 hover:text-charcoal'}`}>
+              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-garamond text-sm font-semibold transition-all duration-200 ${mode === 'ai' ? 'bg-charcoal text-cream shadow-sm' : 'text-muted hover:text-charcoal'}`}>
               <FiZap size={16} /> AI Generate
             </button>
             <button onClick={() => setMode('custom')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-garamond text-sm font-semibold transition-all duration-200 ${mode === 'custom' ? 'bg-charcoal text-cream shadow-sm' : 'text-charcoal/60 hover:text-charcoal'}`}>
+              className={`flex items-center gap-2 px-6 py-3 rounded-xl font-garamond text-sm font-semibold transition-all duration-200 ${mode === 'custom' ? 'bg-charcoal text-cream shadow-sm' : 'text-muted hover:text-charcoal'}`}>
               <FiEdit3 size={16} /> Build My Own
             </button>
           </div>
@@ -777,7 +777,7 @@ export default function TripPlanner() {
 
                 {/* Destination */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Destination</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Destination</label>
                   <input type="text" placeholder="e.g. Jaipur, Varanasi, Kerala..."
                     value={query} onChange={e => setQuery(e.target.value)} required
                     className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors" />
@@ -786,13 +786,13 @@ export default function TripPlanner() {
                 {/* Date + Nights */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Travel Start Date</label>
+                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Travel Start Date</label>
                     <input type="date" value={startDate} min={new Date().toISOString().split('T')[0]}
                       onChange={e => setStartDate(e.target.value)}
                       className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors" />
                   </div>
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Number of Nights</label>
+                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Number of Nights</label>
                     <select value={nights} onChange={e => setNights(e.target.value)}
                       className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors">
                       {[1,2,3,4,5,6,7,10,14].map(n => <option key={n} value={n}>{n} night{n > 1 ? 's' : ''}</option>)}
@@ -802,7 +802,7 @@ export default function TripPlanner() {
 
                 {/* Currency + Budget */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Currency & Budget</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Currency & Budget</label>
                   <div className="flex gap-3">
                     <select value={currency} onChange={e => setCurrency(e.target.value)}
                       className="bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-4 rounded-2xl transition-colors w-40 shrink-0">
@@ -811,14 +811,14 @@ export default function TripPlanner() {
                       ))}
                     </select>
                     <div className="flex-1 relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 font-playfair text-lg text-charcoal/50">{selectedCurrency.symbol}</span>
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 font-playfair text-lg text-muted">{selectedCurrency.symbol}</span>
                       <input type="number" min="1" value={budget} onChange={e => setBudget(e.target.value)}
                         className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal pl-9 pr-5 py-4 rounded-2xl transition-colors" />
                     </div>
                   </div>
                   {/* INR conversion preview */}
                   {currency !== 'INR' && budget && (
-                    <div className="mt-2 font-garamond text-sm text-charcoal/50 flex items-center gap-2">
+                    <div className="mt-2 font-garamond text-sm text-muted flex items-center gap-2">
                       <span>≈</span>
                       <span className="text-charcoal font-semibold">₹{budgetINR.toLocaleString('en-IN')}</span>
                       <span>at 1 {currency} = ₹{exchangeRate.toFixed(2)}</span>
@@ -828,7 +828,7 @@ export default function TripPlanner() {
 
                 {/* Travelers */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Travelers</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Travelers</label>
                   <select value={travelers} onChange={e => setTravelers(e.target.value)}
                     className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors">
                     {[1,2,3,4,5,6].map(n => <option key={n} value={n}>{n} {n === 1 ? 'person' : 'people'}</option>)}
@@ -837,7 +837,7 @@ export default function TripPlanner() {
 
                 {/* Trip Style */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">Trip Style</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">Trip Style</label>
                   <div className="grid grid-cols-3 gap-3">
                     {[
                       { value: 'budget',  label: '🎒 Budget',  desc: 'Affordable & local'  },
@@ -847,7 +847,7 @@ export default function TripPlanner() {
                       <button key={style.value} type="button" onClick={() => setTripStyle(style.value)}
                         className={`rounded-2xl px-4 py-3 text-left transition-all duration-200 border-2 ${tripStyle === style.value ? 'border-saffron bg-saffron/10' : 'border-sand bg-cream hover:border-saffron/40'}`}>
                         <div className="font-garamond text-sm font-semibold text-charcoal">{style.label}</div>
-                        <div className="font-garamond text-xs text-charcoal/50 mt-0.5">{style.desc}</div>
+                        <div className="font-garamond text-xs text-muted mt-0.5">{style.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -858,7 +858,7 @@ export default function TripPlanner() {
                   ✦ Generate My Itinerary
                 </button>
                 {!currentUser && (
-                  <p className="text-center font-garamond text-xs text-charcoal/40">💡 Login to save your itineraries</p>
+                  <p className="text-center font-garamond text-xs text-muted">💡 Login to save your itineraries</p>
                 )}
               </form>
             </div>
@@ -874,13 +874,13 @@ export default function TripPlanner() {
       <div className="py-32 text-center">
         <div className="inline-block animate-spin text-6xl mb-6">🌏</div>
         <h2 className="font-playfair text-3xl text-charcoal font-bold mb-3">Crafting your perfect journey...</h2>
-        <p className="font-garamond text-base text-charcoal/60 mb-8">
+        <p className="font-garamond text-base text-muted mb-8">
           Gemini AI is planning {query} · {nights} nights · {selectedCurrency.symbol}{budget}
           {currency !== 'INR' && ` (₹${budgetINR.toLocaleString('en-IN')})`}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           {['Researching attractions...','Finding best hotels...','Checking weather...','Calculating budget...'].map((msg, i) => (
-            <div key={i} className="bg-sand font-garamond text-xs text-charcoal/50 px-4 py-2 rounded-full animate-pulse" style={{ animationDelay: `${i * 0.3}s` }}>
+            <div key={i} className="bg-sand font-garamond text-xs text-muted px-4 py-2 rounded-full animate-pulse" style={{ animationDelay: `${i * 0.3}s` }}>
               {msg}
             </div>
           ))}
@@ -928,7 +928,7 @@ export default function TripPlanner() {
           <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
             <h3 className="font-playfair text-2xl text-charcoal font-bold">🌤 Weather Forecast</h3>
             {itinerary.weatherFull[0]?.type === 'historical' && (
-              <div className="font-garamond text-xs text-charcoal/50 bg-cream px-4 py-2 rounded-full border border-sand">📊 Based on last year's data</div>
+              <div className="font-garamond text-xs text-muted bg-cream px-4 py-2 rounded-full border border-sand">📊 Based on last year's data</div>
             )}
             {itinerary.weatherFull[0]?.type === 'forecast' && itinerary.startDate && (
               <div className="font-garamond text-xs text-green-600 bg-green-50 px-4 py-2 rounded-full border border-green-200">✅ Live forecast</div>
@@ -937,12 +937,12 @@ export default function TripPlanner() {
           <div className="flex gap-4 overflow-x-auto pb-2">
             {itinerary.weatherFull.map((w, i) => (
               <div key={i} className="bg-cream rounded-2xl p-4 text-center min-w-[100px]">
-                <div className="font-garamond text-xs text-charcoal/50 mb-2">
+                <div className="font-garamond text-xs text-muted mb-2">
                   {(() => { const [y,m,d] = w.date.toString().split('T')[0].split('-'); return new Date(+y,+m-1,+d).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'}) })()}
                 </div>
                 <div className="text-3xl mb-2">{w.condition === 'Sunny/Clear' ? '☀️' : w.condition === 'Rainy/Drizzle' ? '🌧️' : w.condition === 'Snowy' ? '❄️' : '⛈️'}</div>
                 <div className="font-playfair text-lg text-charcoal font-bold">{Math.round(w.tempMax)}°C</div>
-                <div className="font-garamond text-xs text-charcoal/40">{Math.round(w.tempMin)}°C</div>
+                <div className="font-garamond text-xs text-muted">{Math.round(w.tempMin)}°C</div>
               </div>
             ))}
           </div>
@@ -970,7 +970,7 @@ export default function TripPlanner() {
               <div className="font-garamond text-xs uppercase tracking-widest text-terracotta mb-2">✦ Budget Breakdown</div>
               <h3 className="font-playfair text-3xl text-charcoal font-bold mb-2">{itinerary.totalBudget} total</h3>
               {itinerary.currency !== 'INR' && (
-                <p className="font-garamond text-base text-charcoal/50 mb-6">≈ ₹{itinerary.totalBudgetINR?.toLocaleString('en-IN')} INR</p>
+                <p className="font-garamond text-base text-muted mb-6">≈ ₹{itinerary.totalBudgetINR?.toLocaleString('en-IN')} INR</p>
               )}
               {itinerary.budgetBreakdown.map((item, idx) => (
                 <div key={idx} className="mb-5 last:mb-0">
@@ -978,7 +978,7 @@ export default function TripPlanner() {
                     <span className="font-garamond text-sm text-charcoal/70">{item.category}</span>
                     <div className="text-right">
                       <span className="font-playfair text-base text-charcoal font-semibold">{item.amountCurr}</span>
-                      <span className="font-garamond text-xs text-charcoal/40 ml-2">({item.amount})</span>
+                      <span className="font-garamond text-xs text-muted ml-2">({item.amount})</span>
                     </div>
                   </div>
                   <div className="w-full bg-cream rounded-full h-2">
@@ -998,16 +998,16 @@ export default function TripPlanner() {
                   { label: 'Weather',     value: itinerary.weather     },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-center pb-4 border-b border-sand">
-                    <span className="font-garamond text-sm text-charcoal/60">{label}</span>
+                    <span className="font-garamond text-sm text-muted">{label}</span>
                     <span className="font-playfair text-base text-charcoal font-semibold">{value}</span>
                   </div>
                 ))}
                 <div className="flex justify-between items-center pt-2">
                   <span className="font-garamond text-base text-charcoal/80 font-semibold">Total Budget</span>
                   <div className="text-right">
-                    <div className="font-playfair text-2xl text-saffron font-bold">{itinerary.totalBudget}</div>
+                    <div className="font-playfair text-2xl text-clay font-bold">{itinerary.totalBudget}</div>
                     {itinerary.currency !== 'INR' && (
-                      <div className="font-garamond text-sm text-charcoal/50">₹{itinerary.totalBudgetINR?.toLocaleString('en-IN')}</div>
+                      <div className="font-garamond text-sm text-muted">₹{itinerary.totalBudgetINR?.toLocaleString('en-IN')}</div>
                     )}
                   </div>
                 </div>
@@ -1017,7 +1017,7 @@ export default function TripPlanner() {
                     ${saved ? 'bg-green-600 text-white cursor-default' : 'bg-charcoal text-cream hover:bg-saffron hover:text-charcoal'}`}>
                   {saved ? '✅ Itinerary Saved!' : '✦ Save This Itinerary'}
                 </button>
-                {!currentUser && <p className="text-center font-garamond text-xs text-charcoal/40 mt-2">Login to save your trip</p>}
+                {!currentUser && <p className="text-center font-garamond text-xs text-muted mt-2">Login to save your trip</p>}
               </div>
             </div>
           </div>
@@ -1031,7 +1031,7 @@ export default function TripPlanner() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {itinerary.packingList.map((item, i) => (
               <div key={i} className="flex items-start gap-2 font-garamond text-sm text-charcoal/70">
-                <span className="text-saffron shrink-0 mt-0.5">✓</span>{item}
+                <span className="text-clay shrink-0 mt-0.5">✓</span>{item}
               </div>
             ))}
           </div>
@@ -1045,7 +1045,7 @@ export default function TripPlanner() {
           <div className="space-y-3">
             {itinerary.travelTips.map((tip, i) => (
               <div key={i} className="flex items-start gap-3 font-garamond text-sm text-charcoal/70">
-                <span className="text-saffron shrink-0 mt-0.5">→</span>{tip}
+                <span className="text-clay shrink-0 mt-0.5">→</span>{tip}
               </div>
             ))}
           </div>
@@ -1056,7 +1056,7 @@ export default function TripPlanner() {
       <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-sand rounded-2xl px-8 py-6">
         <div>
           <h3 className="font-playfair text-xl text-charcoal font-semibold">Love this itinerary?</h3>
-          <p className="font-garamond text-sm text-charcoal/60">Book a verified guide to bring it to life.</p>
+          <p className="font-garamond text-sm text-muted">Book a verified guide to bring it to life.</p>
         </div>
         <div className="flex gap-3 w-full md:w-auto flex-wrap">
           <button onClick={() => {

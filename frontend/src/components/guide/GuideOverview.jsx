@@ -323,31 +323,31 @@ export default function GuideOverview() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl shadow-sm p-5 border border-slate-100">
-          <p className="font-garamond text-sm text-charcoal/60">Pending Requests</p>
+          <p className="font-garamond text-sm text-muted">Pending Requests</p>
           <p className="font-playfair text-3xl text-charcoal font-semibold mt-1">{stats.pending}</p>
         </div>
         <div className="bg-white rounded-2xl shadow-sm p-5 border border-slate-100">
-          <p className="font-garamond text-sm text-charcoal/60">Upcoming Confirmed</p>
+          <p className="font-garamond text-sm text-muted">Upcoming Confirmed</p>
           <p className="font-playfair text-3xl text-charcoal font-semibold mt-1">{stats.confirmed}</p>
         </div>
         <div className="bg-white rounded-2xl shadow-sm p-5 border border-slate-100">
-          <p className="font-garamond text-sm text-charcoal/60">Completed Trips</p>
+          <p className="font-garamond text-sm text-muted">Completed Trips</p>
           <p className="font-playfair text-3xl text-charcoal font-semibold mt-1">{stats.completed}</p>
         </div>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm p-5 border border-slate-100">
-        <p className="font-garamond text-sm text-charcoal/60">Tourist Rating</p>
+        <p className="font-garamond text-sm text-muted">Tourist Rating</p>
         <p className="font-playfair text-3xl text-charcoal font-semibold mt-1">
           {displayTotalReviews > 0 ? `${displayAvgRating.toFixed(1)} ⭐` : '0.0 ⭐'}
         </p>
-        <p className="font-garamond text-sm text-charcoal/60 mt-1">{displayTotalReviews} reviews</p>
+        <p className="font-garamond text-sm text-muted mt-1">{displayTotalReviews} reviews</p>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm p-5 border border-slate-100">
         <h3 className="font-playfair text-xl text-charcoal font-semibold">Recent Tourist Reviews</h3>
         {recentReviews.length === 0 ? (
-          <p className="font-garamond text-sm text-charcoal/60 mt-2">No reviews yet for completed bookings.</p>
+          <p className="font-garamond text-sm text-muted mt-2">No reviews yet for completed bookings.</p>
         ) : (
           <div className="mt-4 space-y-3">
             {recentReviews.map((review) => (
@@ -371,7 +371,7 @@ export default function GuideOverview() {
         <h3 className="font-playfair text-2xl text-charcoal font-semibold mb-4">Next Confirmed Booking</h3>
 
         {!nextConfirmed ? (
-          <p className="text-charcoal/60 font-garamond">No confirmed bookings yet.</p>
+          <p className="text-muted font-garamond">No confirmed bookings yet.</p>
         ) : (
           <div className="rounded-xl border border-slate-100 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">

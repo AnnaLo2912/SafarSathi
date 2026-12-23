@@ -159,7 +159,7 @@ export default function CreateBlog({ onClose, onCreated }) {
             <div className="bg-white rounded-3xl p-8 shadow-xl">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-playfair text-2xl text-charcoal font-bold">Share Your Story</h2>
-                <button onClick={onClose} className="text-charcoal/40 hover:text-charcoal font-bold text-xl">✕</button>
+                <button onClick={onClose} className="text-muted hover:text-charcoal font-bold text-xl">✕</button>
               </div>
 
               {error && <div className="bg-red-50 text-red-600 font-garamond text-sm px-4 py-3 rounded-xl mb-4">❌ {error}</div>}
@@ -167,7 +167,7 @@ export default function CreateBlog({ onClose, onCreated }) {
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Title */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Blog Title *</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Blog Title *</label>
                   <input type="text" placeholder="My Unforgettable Trip to Jaipur..." value={form.title}
                     onChange={e => update('title', e.target.value)} required
                     className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
@@ -176,13 +176,13 @@ export default function CreateBlog({ onClose, onCreated }) {
                 {/* Destination + Duration */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Destination *</label>
+                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Destination *</label>
                     <input type="text" placeholder="e.g. Jaipur" value={form.destination}
                       onChange={e => update('destination', e.target.value)} required
                       className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
                   </div>
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Duration</label>
+                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Duration</label>
                     <input type="text" placeholder="e.g. 5 days" value={form.duration}
                       onChange={e => update('duration', e.target.value)}
                       className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
@@ -192,13 +192,13 @@ export default function CreateBlog({ onClose, onCreated }) {
                 {/* Travel Date + Budget */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Travel Date</label>
+                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Travel Date</label>
                     <input type="text" placeholder="e.g. Dec 2024" value={form.travelDate}
                       onChange={e => update('travelDate', e.target.value)}
                       className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
                   </div>
                   <div>
-                    <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Budget Spent</label>
+                    <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Budget Spent</label>
                     <input type="text" placeholder="e.g. ₹15,000" value={form.budget}
                       onChange={e => update('budget', e.target.value)}
                       className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
@@ -207,8 +207,8 @@ export default function CreateBlog({ onClose, onCreated }) {
 
                 {/* Holiday type override */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">
-                    Template <span className="text-charcoal/40 normal-case">(auto-detected)</span>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">
+                    Template <span className="text-muted normal-case">(auto-detected)</span>
                   </label>
                   <div className="grid grid-cols-5 gap-2">
                     {Object.entries(TEMPLATES).map(([key, tmpl]) => (
@@ -225,7 +225,7 @@ export default function CreateBlog({ onClose, onCreated }) {
 
                 {/* Story */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Your Story *</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Your Story *</label>
                   <textarea rows={5} placeholder="Tell us about your experience..."
                     value={form.story} onChange={e => update('story', e.target.value)} required
                     className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors resize-none" />
@@ -233,7 +233,7 @@ export default function CreateBlog({ onClose, onCreated }) {
 
                 {/* Highlights */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Top Highlights</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Top Highlights</label>
                   <div className="space-y-2">
                     {form.highlights.map((h, i) => (
                       <input key={i} type="text" placeholder={`Highlight ${i + 1}`} value={h}
@@ -245,7 +245,7 @@ export default function CreateBlog({ onClose, onCreated }) {
 
                 {/* Tips */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Travel Tips</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Travel Tips</label>
                   <div className="space-y-2">
                     {form.tips.map((tip, i) => (
                       <input key={i} type="text" placeholder={`Tip ${i + 1}`} value={tip}
@@ -257,7 +257,7 @@ export default function CreateBlog({ onClose, onCreated }) {
 
                 {/* Rating */}
                 <div>
-                  <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Trip Rating</label>
+                  <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Trip Rating</label>
                   <div className="flex gap-2">
                     {[1,2,3,4,5].map(n => (
                       <button key={n} type="button" onClick={() => update('rating', n)}
@@ -277,7 +277,7 @@ export default function CreateBlog({ onClose, onCreated }) {
 
             {/* ── RIGHT: Live Template Preview ── */}
             <div className="lg:sticky lg:top-8 self-start">
-              <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-3 text-center">Live Preview</p>
+              <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-3 text-center">Live Preview</p>
               <div className={`rounded-3xl overflow-hidden border ${t.border} ${t.bg} shadow-xl`}>
 
                 {/* Cover */}
@@ -287,7 +287,7 @@ export default function CreateBlog({ onClose, onCreated }) {
                   {!coverImg && !loadingImg && (
                     <div className="absolute inset-0 flex items-center justify-center text-7xl opacity-20 font-bold text-white">{t.pattern}</div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15" />
                   <div className="absolute top-3 left-3">
                     <span className={`font-garamond text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full bg-white/80 ${t.accent}`}>{t.label}</span>
                   </div>
@@ -295,7 +295,7 @@ export default function CreateBlog({ onClose, onCreated }) {
                     <h3 className="font-playfair text-lg text-white font-bold leading-tight">
                       {form.title || 'Your Blog Title'}
                     </h3>
-                    <p className="font-garamond text-sm text-white/80">📍 {form.destination || 'Destination'}</p>
+                    <p className="font-garamond text-sm text-white">📍 {form.destination || 'Destination'}</p>
                   </div>
                 </div>
 
@@ -327,7 +327,7 @@ export default function CreateBlog({ onClose, onCreated }) {
                       </div>
                       <p className="font-playfair text-xs text-charcoal font-semibold">{userProfile?.name || 'You'}</p>
                     </div>
-                    <div className="flex items-center gap-1 font-garamond text-sm text-charcoal/40">
+                    <div className="flex items-center gap-1 font-garamond text-sm text-muted">
                       🤍 <span>0</span>
                     </div>
                   </div>

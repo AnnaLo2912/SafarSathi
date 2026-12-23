@@ -21,7 +21,7 @@ export default function GuideDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="workspace min-h-screen">
       <Sidebar
         tabs={tabs}
         activeTab={activeTab}

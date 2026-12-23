@@ -82,14 +82,14 @@ function ReviewModal({ booking, onClose, onSubmit, submitting, submitError }) {
         <div className="flex items-start justify-between gap-3 mb-5">
           <div>
             <h3 className="font-playfair text-2xl text-charcoal font-semibold">Rate your experience</h3>
-            <p className="font-garamond text-sm text-charcoal/60 mt-1">
+            <p className="font-garamond text-sm text-muted mt-1">
               {booking.guideName} · {booking.date} at {booking.time}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-charcoal/60 hover:text-charcoal text-xl"
+            className="text-muted hover:text-charcoal text-xl"
             aria-label="Close"
           >
             ×
@@ -163,9 +163,9 @@ function BookingCard({ booking, onCancel, onOpenChat, review, onLeaveReview, onP
 
       {booking.sharedItinerary?.destination && (
         <div className="mt-3 bg-sand rounded-xl px-4 py-2 flex items-center gap-2">
-          <FiMap size={14} className="text-saffron shrink-0" />
+          <FiMap size={14} className="text-clay shrink-0" />
           <div>
-            <p className="font-garamond text-xs text-charcoal/50 uppercase tracking-widest">Shared Itinerary</p>
+            <p className="font-garamond text-xs text-muted uppercase tracking-widest">Shared Itinerary</p>
             <p className="font-playfair text-sm text-charcoal font-semibold capitalize">
               {booking.sharedItinerary.destination} · {booking.sharedItinerary.nights} nights
             </p>
@@ -204,12 +204,12 @@ function BookingCard({ booking, onCancel, onOpenChat, review, onLeaveReview, onP
           <div className="mt-3 rounded-xl border border-slate-200 bg-sand/40 px-3 py-2">
             <div className="flex items-center gap-2">
               <RatingStars rating={review.rating} sizeClass="text-base" />
-              <span className="font-garamond text-xs text-charcoal/60">Your review</span>
+              <span className="font-garamond text-xs text-muted">Your review</span>
             </div>
             {review.review_text ? (
               <p className="mt-1 font-garamond text-sm text-charcoal/75 line-clamp-2">{review.review_text}</p>
             ) : (
-              <p className="mt-1 font-garamond text-sm text-charcoal/50 italic">No written feedback.</p>
+              <p className="mt-1 font-garamond text-sm text-muted italic">No written feedback.</p>
             )}
           </div>
         ) : (
@@ -409,10 +409,10 @@ export default function GuidesPanel({ onOpenChat }) {
       {/* Find Guides */}
       <section className="bg-white rounded-2xl shadow-sm p-6 border border-slate-100">
         <h2 className="font-playfair text-3xl text-charcoal font-semibold">Find Guides</h2>
-        <p className="font-garamond text-charcoal/60 mt-1">Showing only guides with availability ON.</p>
-        {loading && <p className="mt-4 text-charcoal/60 font-garamond">Loading guides...</p>}
+        <p className="font-garamond text-muted mt-1">Showing only guides with availability ON.</p>
+        {loading && <p className="mt-4 text-muted font-garamond">Loading guides...</p>}
         {error   && <p className="mt-4 text-red-600 font-garamond">{error}</p>}
-        {!loading && guides.length === 0 && <p className="mt-4 text-charcoal/60 font-garamond">No available guides right now.</p>}
+        {!loading && guides.length === 0 && <p className="mt-4 text-muted font-garamond">No available guides right now.</p>}
         <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           {guides.map(guide => (
             <article key={guide._id} className="bg-white rounded-xl shadow-sm border border-slate-100 p-5">
@@ -430,7 +430,7 @@ export default function GuidesPanel({ onOpenChat }) {
                     ? Number(guide.avg_rating ?? guide.rating ?? 0).toFixed(1)
                     : 'New'}
                 </p>
-                <p className="text-charcoal/55">{Number(guide.total_reviews || 0)} reviews</p>
+                <p className="text-muted">{Number(guide.total_reviews || 0)} reviews</p>
                 <p>INR {guide.price}/day</p>
               </div>
               <button onClick={() => openBookingForm(guide)}
@@ -456,7 +456,7 @@ export default function GuidesPanel({ onOpenChat }) {
               <h3 className="font-playfair text-xl text-charcoal mb-3">{label}</h3>
               <div className="space-y-3">
                 {list.length === 0
-                  ? <p className="text-charcoal/60 font-garamond text-sm">No {label.toLowerCase()} bookings.</p>
+                  ? <p className="text-muted font-garamond text-sm">No {label.toLowerCase()} bookings.</p>
                   : list.map(b => (
                       <BookingCard
                         key={b._id}
@@ -480,7 +480,7 @@ export default function GuidesPanel({ onOpenChat }) {
           <div className="w-full max-w-xl bg-white rounded-2xl shadow-lg p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-playfair text-2xl text-charcoal">Book {selectedGuide.name}</h3>
-              <button onClick={closeBookingForm} className="text-charcoal/50 hover:text-charcoal text-xl font-bold">✕</button>
+              <button onClick={closeBookingForm} className="text-muted hover:text-charcoal text-xl font-bold">✕</button>
             </div>
 
             <form onSubmit={submitBooking} className="space-y-4">
@@ -513,18 +513,18 @@ export default function GuidesPanel({ onOpenChat }) {
               {/* Itinerary Picker */}
               <div className="space-y-2">
                 <span className="font-garamond text-sm text-charcoal/70 flex items-center gap-2">
-                  <FiMap size={14} className="text-saffron" /> Share Itinerary with Guide
-                  <span className="text-charcoal/40 text-xs">(optional)</span>
+                  <FiMap size={14} className="text-clay" /> Share Itinerary with Guide
+                  <span className="text-muted text-xs">(optional)</span>
                 </span>
                 {myTrips.length === 0 ? (
-                  <p className="font-garamond text-xs text-charcoal/40 italic bg-sand rounded-lg px-3 py-2">
+                  <p className="font-garamond text-xs text-muted italic bg-sand rounded-lg px-3 py-2">
                     No saved trips yet. Save a trip from Trip Planner to share it here.
                   </p>
                 ) : (
                   <div className="relative">
                     <button type="button" onClick={() => setTripDropOpen(p => !p)}
                       className="w-full rounded-lg border border-slate-200 px-3 py-2.5 font-garamond text-sm text-left flex items-center justify-between hover:border-saffron transition-colors">
-                      <span className={selectedTrip ? 'text-charcoal' : 'text-charcoal/40'}>
+                      <span className={selectedTrip ? 'text-charcoal' : 'text-muted'}>
                         {selectedTrip ? `${selectedTrip.destination} · ${selectedTrip.duration} nights` : 'Select a saved trip...'}
                       </span>
                       <FiChevronDown size={16} className={`transition-transform duration-200 ${tripDropOpen ? 'rotate-180' : ''}`} />
@@ -532,14 +532,14 @@ export default function GuidesPanel({ onOpenChat }) {
                     {tripDropOpen && (
                       <div className="absolute z-20 w-full mt-1 bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden">
                         <div onClick={() => { setForm(p => ({ ...p, tripId: '' })); setTripDropOpen(false) }}
-                          className="px-4 py-2.5 font-garamond text-sm text-charcoal/50 hover:bg-sand cursor-pointer border-b border-slate-100">
+                          className="px-4 py-2.5 font-garamond text-sm text-muted hover:bg-sand cursor-pointer border-b border-slate-100">
                           No itinerary
                         </div>
                         {myTrips.map(trip => (
                           <div key={trip._id} onClick={() => selectTrip(trip)}
                             className={`px-4 py-3 cursor-pointer hover:bg-sand transition-colors border-b border-slate-50 last:border-0 ${form.tripId === trip._id ? 'bg-saffron/10' : ''}`}>
                             <p className="font-playfair text-sm text-charcoal font-semibold capitalize">{trip.destination}</p>
-                            <p className="font-garamond text-xs text-charcoal/50 mt-0.5">
+                            <p className="font-garamond text-xs text-muted mt-0.5">
                               {trip.duration} nights · ${trip.budget}
                               {trip.startDate && ` · ${new Date(trip.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`}
                             </p>
@@ -552,15 +552,15 @@ export default function GuidesPanel({ onOpenChat }) {
 
                 {selectedTrip && (
                   <div className="bg-sand rounded-xl p-4">
-                    <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-2">Preview</p>
+                    <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-2">Preview</p>
                     <p className="font-playfair text-base text-charcoal font-bold capitalize mb-1">{selectedTrip.destination}</p>
                     {selectedTrip.summary && (
-                      <p className="font-garamond text-xs text-charcoal/60 italic mb-2 line-clamp-2">"{selectedTrip.summary}"</p>
+                      <p className="font-garamond text-xs text-muted italic mb-2 line-clamp-2">"{selectedTrip.summary}"</p>
                     )}
                     {selectedTrip.highlights?.length > 0 && (
                       <div className="flex flex-wrap gap-1.5">
                         {selectedTrip.highlights.slice(0, 4).map((h, i) => (
-                          <span key={i} className="bg-cream font-garamond text-xs text-charcoal/60 px-2 py-0.5 rounded-full">✦ {h}</span>
+                          <span key={i} className="bg-cream font-garamond text-xs text-muted px-2 py-0.5 rounded-full">✦ {h}</span>
                         ))}
                       </div>
                     )}
