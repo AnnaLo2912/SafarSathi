@@ -101,7 +101,7 @@ html::-webkit-scrollbar {
   border-color: #a6a39d;
 }
 
-.workspace :is(input, textarea)::placeholder {
+.workspace :is(input, textarea):not(.text-white)::placeholder {
   color: #636569;
 }
 

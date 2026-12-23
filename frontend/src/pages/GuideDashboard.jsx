@@ -5,33 +5,31 @@ import BookingsPanel from '../components/guide/BookingsPanel'
 import EarningsPanel from '../components/guide/EarningsPanel'
 import ProfilePanel from '../components/guide/ProfilePanel'
 import ChatPanel from '../components/guide/ChatPanel'
-import { FiBarChart2, FiCalendar, FiMessageCircle, FiDollarSign, FiUser } from 'react-icons/fi'
+import { PiSquaresFourDuotone, PiCalendarCheckDuotone, PiChatsCircleDuotone, PiCoinsDuotone, PiUserCircleDuotone } from 'react-icons/pi'
 
 export default function GuideDashboard() {
   const [activeTab,    setActiveTab]    = useState('overview')
-  const [sidebarOpen,  setSidebarOpen]  = useState(true)
   const [chatUnread,   setChatUnread]   = useState(0)
 
   const tabs = [
-    { id: 'overview',  label: 'Overview',     icon: <FiBarChart2    size={20} /> },
-    { id: 'bookings',  label: 'Bookings',     icon: <FiCalendar     size={20} /> },
-    { id: 'chat',      label: chatUnread > 0 ? `Messages (${chatUnread})` : 'Messages', icon: <FiMessageCircle size={20} /> },
-    { id: 'earnings',  label: 'Earnings',     icon: <FiDollarSign   size={20} /> },
-    { id: 'profile',   label: 'Profile',      icon: <FiUser         size={20} /> },
+    { id: 'overview',  label: 'Overview',     icon: <PiSquaresFourDuotone size={22} /> },
+    { id: 'bookings',  label: 'Bookings',     icon: <PiCalendarCheckDuotone size={22} /> },
+    { id: 'chat',      label: 'Messages', badge: chatUnread, icon: <PiChatsCircleDuotone size={22} /> },
+    { id: 'earnings',  label: 'Earnings',     icon: <PiCoinsDuotone size={22} /> },
+    { id: 'profile',   label: 'Profile',      icon: <PiUserCircleDuotone size={22} /> },
   ]
 
   return (
-    <div className="workspace min-h-screen">
+    <div className="workspace min-h-screen lg:flex">
       <Sidebar
         tabs={tabs}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         isDashboard="guide"
-        onToggle={setSidebarOpen}
       />
 
-      <div className={`${sidebarOpen ? 'ml-64' : 'ml-20'} pl-6 md:pl-10 pr-4 md:pr-6 py-6 transition-all duration-300`}>
-        <div className="w-full">
+        <main className="flex-1 min-w-0 px-4 py-6 sm:p-8 xl:p-10">
+        <div className="max-w-6xl mx-auto">
           <div className="pb-24 md:pb-10">
             {activeTab === 'overview'  && <GuideOverview />}
             {activeTab === 'bookings'  && (
@@ -46,7 +44,7 @@ export default function GuideDashboard() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
