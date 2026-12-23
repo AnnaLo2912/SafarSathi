@@ -39,9 +39,6 @@ export default function EarningsPanel() {
     const monthBookings = completed.filter(b => (now - new Date(b.updatedAt || b.date)) <= 30 * oneDay)
     const yearBookings = completed.filter(b => (now - new Date(b.updatedAt || b.date)) <= 365 * oneDay)
 
-    const totalEarned = completed.reduce((sum, b) => sum + (b.price || 0), 0)
-    const totalTrips = completed.length
-
     const generateStats = (filtered) => {
       const total = filtered.reduce((sum, b) => sum + (b.price || 0), 0)
       const trips = filtered.length

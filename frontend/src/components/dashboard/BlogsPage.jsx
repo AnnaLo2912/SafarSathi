@@ -274,7 +274,7 @@ export default function BlogsPage() {
       const res  = await fetch(url)
       const data = await res.json()
       if (data.success) setBlogs(data.blogs)
-    } catch (err) {
+    } catch {
       setError('Failed to load blogs')
     } finally {
       setLoading(false)

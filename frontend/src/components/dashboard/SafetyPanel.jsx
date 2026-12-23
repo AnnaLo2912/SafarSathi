@@ -80,7 +80,7 @@ function AddContactModal({ onClose, onAdded }) {
 
 // ── Main SafetyPanel ──────────────────────────────────────────
 export default function SafetyPanel() {
-  const { currentUser, userProfile } = useAuth()
+  const { currentUser } = useAuth()
 
   const [panicActive,    setPanicActive]    = useState(false)
   const [panicSent,      setPanicSent]      = useState(false)

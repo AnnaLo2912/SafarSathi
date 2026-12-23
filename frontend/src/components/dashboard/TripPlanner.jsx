@@ -585,7 +585,6 @@ function EditItineraryModal({ itinerary, rawTripId, currentUser, onClose, onSave
 export default function TripPlanner() {
   const [mode,      setMode]      = useState('ai') // 'ai' | 'custom'
   const [editMode,  setEditMode]  = useState(false)
-  const [editDays,  setEditDays]  = useState([])
   const [query,     setQuery]     = useState('')
   const [nights,    setNights]    = useState('3')
   const [budget,    setBudget]    = useState('150')
@@ -1067,13 +1066,7 @@ export default function TripPlanner() {
           <p className="font-garamond text-sm text-muted">Book a verified guide to bring it to life.</p>
         </div>
         <div className="flex gap-3 w-full md:w-auto flex-wrap">
-          <button onClick={() => {
-            setEditMode(true)
-            setEditDays(itinerary.days.map(d => ({
-              id: d.day, title: d.title,
-              activities: d.activities.map(a => ({ name: a.name, time: a.time, notes: a.tip }))
-            })))
-          }}
+          <button onClick={() => setEditMode(true)}
             className="flex-1 md:flex-none border border-charcoal text-charcoal font-garamond text-sm uppercase tracking-wider px-6 py-3 rounded-xl hover:bg-charcoal hover:text-cream transition-all duration-300">
             ✏️ Edit Itinerary
           </button>

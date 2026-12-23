@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-import { 
+import { useEffect, useState } from 'react'
+import { AuthContext } from './AuthContext.js'
+import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -10,12 +11,6 @@ import {
 import { deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore'
 import { auth, db, googleProvider } from '../firebase'
 import { deleteGuideAccountData } from '../services/bookingService'
-
-const AuthContext = createContext()
-
-export function useAuth() {
-  return useContext(AuthContext)
-}
 
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null)

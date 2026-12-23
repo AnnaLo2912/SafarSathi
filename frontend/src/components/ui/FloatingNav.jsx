@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { useAuth } from "../../context/AuthContext";
 
@@ -58,7 +58,7 @@ export const FloatingNav = ({ navItems, className }) => {
   }
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 1, y: -100 }}
       animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.2 }}
@@ -112,6 +112,6 @@ export const FloatingNav = ({ navItems, className }) => {
           </button>
         )}
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };CDATASection.apply

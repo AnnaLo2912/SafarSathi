@@ -228,15 +228,6 @@ export default function WalletPanel() {
     setTimeout(() => setError(null), 3000)
   }
 
-  function downloadQRCode(qrRef, name) {
-    const canvas = qrRef.current
-    if (!canvas) return
-    const link = document.createElement('a')
-    link.href = canvas.toDataURL('image/png')
-    link.download = `${name}-qr.png`
-    link.click()
-  }
-
   const amountInINR = topUpAmount
     ? parseFloat(topUpAmount) * conversionRates[topUpCurrency]
     : 0

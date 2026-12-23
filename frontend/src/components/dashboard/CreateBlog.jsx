@@ -70,7 +70,7 @@ const TEMPLATES = {
 }
 
 export default function CreateBlog({ onClose, onCreated }) {
-  const { currentUser, userProfile } = useAuth()
+  const { userProfile } = useAuth()
   const [submitting, setSubmitting]  = useState(false)
   const [error,      setError]       = useState('')
   const [coverImg,   setCoverImg]    = useState(null)
