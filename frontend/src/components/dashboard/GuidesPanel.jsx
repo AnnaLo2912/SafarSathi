@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FiClock, FiMapPin, FiStar, FiMap, FiChevronDown, FiX } from 'react-icons/fi'
 import { useAuth } from '../../context/AuthContext'
 import {
   createBookingRequest, getAvailableGuides,
   getBookings, getMyTripsForSharing, cancelBooking,
-  createReview, getReviewForBooking, payForBooking
+  createReview, getCompletedBookingReviews, getReviewForBooking, payForBooking
 } from '../../services/bookingService'
 
 const statusStyles = {
@@ -251,9 +251,7 @@ export default function GuidesPanel({ onOpenChat }) {
   const [submitting,    setSubmitting]   = useState(false)
   const [tripDropOpen,  setTripDropOpen] = useState(false)
 
-  useEffect(() => { loadData() }, [])
-
-  async function loadData() {
+  const loadData = useCallback(async () => {
     try {
       setLoading(true); setError('')
       const [guidesData, bookingsData, tripsData] = await Promise.all([
@@ -267,38 +265,15 @@ export default function GuidesPanel({ onOpenChat }) {
       setGuides(guidesList)
       setBookings(bookingsList)
       setMyTrips((tripsData.trips || []).filter(t => t.status === 'saved'))
-      await loadCompletedBookingReviews(bookingsList)
+      setBookingReviews(await getCompletedBookingReviews(bookingsList))
     } catch (err) {
       setError(err.message || 'Unable to load')
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
-  async function loadCompletedBookingReviews(bookingsList) {
-    const completedBookings = bookingsList.filter((booking) => booking.status === 'completed')
-    if (completedBookings.length === 0) {
-      setBookingReviews({})
-      return
-    }
-
-    const entries = await Promise.all(
-      completedBookings.map(async (booking) => {
-        try {
-          const data = await getReviewForBooking(booking._id)
-          return [booking._id, data.review || null]
-        } catch {
-          return [booking._id, null]
-        }
-      })
-    )
-
-    const reviewMap = {}
-    entries.forEach(([bookingId, review]) => {
-      if (review) reviewMap[bookingId] = review
-    })
-    setBookingReviews(reviewMap)
-  }
+  useEffect(() => { loadData() }, [loadData])
 
   function openBookingForm(guide) { setSelectedGuide(guide); setForm(initialForm); setTripDropOpen(false) }
   function closeBookingForm()     { setSelectedGuide(null);  setForm(initialForm); setTripDropOpen(false) }

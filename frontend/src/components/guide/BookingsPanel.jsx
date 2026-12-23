@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FiCheck, FiClock, FiMapPin, FiMessageCircle, FiX, FiMap, FiDollarSign, FiPackage } from 'react-icons/fi'
-import { getBookings, getReviewForBooking, updateBookingStatus } from '../../services/bookingService'
+import { getBookings, getCompletedBookingReviews, updateBookingStatus } from '../../services/bookingService'
 
 const statusBadge = {
   pending:   'bg-amber-100 text-amber-700',
@@ -162,46 +162,21 @@ export default function BookingsPanel({ onOpenChat }) {
   const [mutatingId,    setMutatingId]    = useState('')
   const [viewItinerary, setViewItinerary] = useState(null)
 
-  useEffect(() => { loadBookings() }, [])
-
-  async function loadBookings() {
+  const loadBookings = useCallback(async () => {
     try {
       setLoading(true); setError('')
       const data = await getBookings('guide')
       const bookingsList = data.bookings || []
       setBookings(bookingsList)
-      await loadCompletedBookingReviews(bookingsList)
+      setBookingReviews(await getCompletedBookingReviews(bookingsList))
     } catch (err) {
       setError(err.message || 'Unable to load bookings')
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
-  async function loadCompletedBookingReviews(bookingsList) {
-    const completed = bookingsList.filter((booking) => booking.status === 'completed')
-    if (completed.length === 0) {
-      setBookingReviews({})
-      return
-    }
-
-    const entries = await Promise.all(
-      completed.map(async (booking) => {
-        try {
-          const data = await getReviewForBooking(booking._id)
-          return [booking._id, data.review || null]
-        } catch {
-          return [booking._id, null]
-        }
-      })
-    )
-
-    const nextMap = {}
-    entries.forEach(([bookingId, review]) => {
-      if (review) nextMap[bookingId] = review
-    })
-    setBookingReviews(nextMap)
-  }
+  useEffect(() => { loadBookings() }, [loadBookings])
 
   async function handleStatusAction(bookingId, action) {
     try {

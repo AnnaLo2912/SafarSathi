@@ -6,24 +6,22 @@ import { getPlaceImage } from '../../services/unsplash'
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001'
 
 // ── Unsplash Image Hook ───────────────────────────────────────
-function useUnsplashImage(query, enabled = true) {
-  const [imgUrl, setImgUrl] = useState(null)
-  const [imgLoading, setImgLoading] = useState(false)
+function useUnsplashImage(query) {
+  const [image, setImage] = useState(null)
 
   useEffect(() => {
-    if (!query || !enabled) return
+    if (!query) return
     let cancelled = false
-    setImgLoading(true)
-    getPlaceImage(query).then((url) => {
-      if (!cancelled) {
-        setImgUrl(url)
-        setImgLoading(false)
-      }
+    getPlaceImage(query).then(url => {
+      if (!cancelled) setImage({ query, url })
     })
     return () => { cancelled = true }
-  }, [query, enabled])
+  }, [query])
 
-  return { imgUrl, imgLoading }
+  return {
+    imgUrl: image?.query === query ? image?.url : null,
+    imgLoading: Boolean(query) && image?.query !== query,
+  }
 }
 
 // ── Blurred Hero Image ────────────────────────────────────────
@@ -378,8 +376,6 @@ function useLiveWeather(lat, lon, startDate, duration) {
 
 // ── Full Trip Detail Modal ────────────────────────────────────
 function TripDetailModal({ trip, onClose }) {
-  if (!trip) return null
-
   // Re-fetch weather live every time modal opens
   const { weather: liveWeather, weatherType } = useLiveWeather(
     trip.lat,

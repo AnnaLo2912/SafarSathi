@@ -3,7 +3,7 @@ import { FiCheckCircle, FiClock, FiMapPin, FiToggleLeft, FiToggleRight, FiUpload
 import { useAuth } from '../../context/AuthContext'
 import {
   getBookings,
-  getReviewForBooking,
+  getCompletedBookingReviews,
   getVerificationStatus,
   toggleGuideAvailability,
   uploadCertificateForVerification,
@@ -66,12 +66,48 @@ export default function GuideOverview() {
     const guideUserId = currentUser?.uid || userProfile?.uid
     if (!guideUserId) return undefined
 
-    loadReviewSummary()
-    const intervalId = window.setInterval(() => {
-      loadReviewSummary()
-    }, 20000)
+    let cancelled = false
+    async function loadReviewSummary() {
+      try {
+        const bookingsData = await getBookings('guide')
+        const bookings = bookingsData.bookings || []
+        const reviews = await getCompletedBookingReviews(bookings)
+        if (cancelled) return
 
-    return () => window.clearInterval(intervalId)
+        const reviewRows = bookings
+          .filter(booking => reviews[booking._id])
+          .map(booking => ({
+            ...reviews[booking._id],
+            tourist_name: booking.touristName || 'Tourist',
+            booking_date: booking.date || null,
+            booking_time: booking.time || null,
+          }))
+          .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+
+        const derivedTotal = reviewRows.length
+        const derivedAvg = derivedTotal > 0
+          ? reviewRows.reduce((sum, item) => sum + Number(item.rating || 0), 0) / derivedTotal
+          : 0
+
+        setAllReviews(reviewRows)
+        setAvgRating(derivedAvg)
+        setTotalReviews(derivedTotal)
+        setRecentReviews(reviewRows.slice(0, 3))
+      } catch {
+        if (cancelled) return
+        setAllReviews([])
+        setAvgRating(0)
+        setTotalReviews(0)
+        setRecentReviews([])
+      }
+    }
+
+    loadReviewSummary()
+    const intervalId = window.setInterval(loadReviewSummary, 20000)
+    return () => {
+      cancelled = true
+      window.clearInterval(intervalId)
+    }
   }, [currentUser?.uid, userProfile?.uid])
 
   async function loadBookings() {
@@ -93,54 +129,6 @@ export default function GuideOverview() {
       setOcrResult(guide.ocr_last_result || null)
     } catch (err) {
       setVerifyError(err.message || 'Could not load verification status')
-    }
-  }
-
-  async function loadReviewSummary() {
-    const guideUserId = currentUser?.uid || userProfile?.uid
-    if (!guideUserId) return
-
-    try {
-      const bookingsData = await getBookings('guide')
-      const completedBookings = (bookingsData.bookings || []).filter(
-        (booking) => booking.status === 'completed'
-      )
-
-      const reviewEntries = await Promise.all(
-        completedBookings.map(async (booking) => {
-          try {
-            const data = await getReviewForBooking(booking._id)
-            if (!data.review) return null
-            return {
-              ...data.review,
-              tourist_name: booking.touristName || 'Tourist',
-              booking_date: booking.date || null,
-              booking_time: booking.time || null,
-            }
-          } catch {
-            return null
-          }
-        })
-      )
-
-      const reviewRows = reviewEntries
-        .filter(Boolean)
-        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
-
-      const derivedTotal = reviewRows.length
-      const derivedAvg = derivedTotal > 0
-        ? reviewRows.reduce((sum, item) => sum + Number(item.rating || 0), 0) / derivedTotal
-        : 0
-
-      setAllReviews(reviewRows)
-      setAvgRating(derivedAvg)
-      setTotalReviews(derivedTotal)
-      setRecentReviews(reviewRows.slice(0, 3))
-    } catch {
-      setAllReviews([])
-      setAvgRating(0)
-      setTotalReviews(0)
-      setRecentReviews([])
     }
   }
 

@@ -308,7 +308,7 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
   // Notify parent dashboard of unread count for sidebar badge
   useEffect(() => {
     onUnreadChange?.(totalUnread)
-  }, [totalUnread])
+  }, [totalUnread, onUnreadChange])
   const other       = activeBooking ? (isGuide ? activeBooking.touristName : activeBooking.guideName) : null
   const otherColor  = avatarColor(other || '')
   const grouped     = groupMessages(messages)

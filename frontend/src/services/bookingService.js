@@ -130,6 +130,19 @@ export async function getReviewForBooking(bookingId) {
   return handleResponse(response);
 }
 
+export async function getCompletedBookingReviews(bookings) {
+  const completed = bookings.filter(booking => booking.status === "completed");
+  const entries = await Promise.all(completed.map(async booking => {
+    try {
+      const { review } = await getReviewForBooking(booking._id);
+      return review ? [booking._id, review] : null;
+    } catch {
+      return null;
+    }
+  }));
+  return Object.fromEntries(entries.filter(Boolean));
+}
+
 export async function deleteGuideAccountData() {
   const headers = await getAuthHeaders();
   const response = await fetch(`${BACKEND_URL}/api/guide/account`, { method: "DELETE", headers });

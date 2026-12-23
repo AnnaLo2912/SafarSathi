@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from  '../../context/AuthContext'
 import { auth } from '../../firebase'
 import CreateBlog from '../../components/dashboard/CreateBlog'
@@ -265,9 +265,7 @@ export default function BlogsPage() {
   const [selectedBlog, setSelectedBlog] = useState(null)
   const [error,        setError]        = useState('')
 
-  useEffect(() => { fetchBlogs() }, [filter, sort])
-
-  async function fetchBlogs() {
+  const fetchBlogs = useCallback(async () => {
     try {
       setLoading(true)
       const url = `${BACKEND_URL}/api/blogs?type=${filter}&sort=${sort}&limit=12`
@@ -279,7 +277,9 @@ export default function BlogsPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [filter, sort])
+
+  useEffect(() => { fetchBlogs() }, [fetchBlogs])
 
   async function handleLike(blogId) {
     if (!currentUser) { alert('Please login to like posts!'); return }

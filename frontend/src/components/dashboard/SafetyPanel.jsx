@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { FiMapPin, FiShield, FiUser, FiPhone, FiPlus, FiTrash2, FiX, FiCheck } from 'react-icons/fi'
 import { useAuth } from '../../context/AuthContext'
 import { auth } from '../../firebase'
@@ -170,29 +170,7 @@ export default function SafetyPanel() {
     }
   }
 
-  // Panic countdown
-  useEffect(() => {
-    if (!panicActive) return
-    if (countdown === 0) {
-      handleSendSOS()
-      return
-    }
-    const timer = setTimeout(() => setCountdown(c => c - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [panicActive, countdown])
-
-  function triggerPanic() {
-    if (!location) { alert('GPS location is required. Please allow location access.'); return }
-    setPanicActive(true)
-    setCountdown(3)
-  }
-
-  function cancelPanic() {
-    setPanicActive(false)
-    setCountdown(3)
-  }
-
-  async function handleSendSOS() {
+  const handleSendSOS = useCallback(async () => {
     setPanicActive(false)
     setSosLoading(true)
     try {
@@ -211,6 +189,28 @@ export default function SafetyPanel() {
     } finally {
       setSosLoading(false)
     }
+  }, [location])
+
+  // Panic countdown
+  useEffect(() => {
+    if (!panicActive) return
+    if (countdown === 0) {
+      handleSendSOS()
+      return
+    }
+    const timer = setTimeout(() => setCountdown(c => c - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [panicActive, countdown, handleSendSOS])
+
+  function triggerPanic() {
+    if (!location) { alert('GPS location is required. Please allow location access.'); return }
+    setPanicActive(true)
+    setCountdown(3)
+  }
+
+  function cancelPanic() {
+    setPanicActive(false)
+    setCountdown(3)
   }
 
   function resetPanic() {
