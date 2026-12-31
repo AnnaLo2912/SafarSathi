@@ -7,6 +7,7 @@ import PanicCTA from './components/PanicCTA'
 import Destinations from './components/Destinations'
 import GuideNetwork from './components/GuideNetwork'
 import Footer from './components/Footer'
+import AuthLayout from './components/AuthLayout'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import CertificateUpload from './pages/CertificateUpload'
@@ -46,32 +47,13 @@ function HomePage() {
   )
 }
 
-// Login & Signup wrapped with Navbar so user can navigate back to homepage
-function LoginPage() {
-  return (
-    <>
-      <Navbar />
-      <Login />
-    </>
-  )
-}
-
-function SignupPage() {
-  return (
-    <>
-      <Navbar />
-      <Signup />
-    </>
-  )
-}
-
 export default function App() {
   return (
     <Router>
       <Routes>
         <Route path="/"        element={<HomePage />} />
-        <Route path="/login"   element={<LoginPage />} />
-        <Route path="/signup"  element={<SignupPage />} />
+        <Route path="/login"   element={<AuthLayout><Login /></AuthLayout>} />
+        <Route path="/signup"  element={<AuthLayout><Signup /></AuthLayout>} />
         <Route
           path="/certificate-upload"
           element={

@@ -1,3 +1,4 @@
+import { PiArrowLeft, PiChatsCircleDuotone } from 'react-icons/pi'
 import { useEffect, useRef, useState } from 'react'
 import {
   collection, addDoc, onSnapshot, writeBatch, getDocs,
@@ -50,13 +51,13 @@ function Bubble({ msg, isMine, avatarLetter, avatarBg, showAvatar }) {
         <div className={`px-4 py-2.5 rounded-2xl text-sm font-garamond leading-relaxed ${
           isMine
             ? 'bg-charcoal text-white rounded-br-none'
-            : 'bg-white text-charcoal shadow-sm border border-sand/60 rounded-bl-none'
+            : 'bg-white text-charcoal shadow-sm border border-sand rounded-bl-none'
         }`}>
           {msg.text}
         </div>
-        <span className="font-garamond text-xs text-charcoal/35 mt-1 px-1">
+        <span className="font-garamond text-xs text-muted mt-1 px-1">
           {formatTime(msg.createdAt)}
-          {isMine && <span className="ml-1 text-charcoal/25">✓✓</span>}
+          {isMine && <span className="ml-1 text-muted">✓✓</span>}
         </span>
       </div>
     </div>
@@ -68,7 +69,7 @@ function DateDivider({ label }) {
   return (
     <div className="flex items-center gap-3 my-4">
       <div className="flex-1 h-px bg-sand" />
-      <span className="font-garamond text-xs text-charcoal/40 bg-cream px-3 py-1 rounded-full border border-sand">
+      <span className="font-garamond text-xs text-muted bg-cream px-3 py-1 rounded-full border border-sand">
         {label}
       </span>
       <div className="flex-1 h-px bg-sand" />
@@ -110,12 +111,12 @@ function ConvItem({ booking, active, onClick, unread, isGuide, lastMsg }) {
             {other}
           </p>
           {lastMsg && (
-            <span className="font-garamond text-xs text-charcoal/35 shrink-0 ml-2">
+            <span className="font-garamond text-xs text-muted shrink-0 ml-2">
               {formatTime(lastMsg.createdAt)}
             </span>
           )}
         </div>
-        <p className="font-garamond text-xs text-charcoal/50 truncate">
+        <p className="font-garamond text-xs text-muted truncate">
           {lastMsg ? lastMsg.text : `📍 ${booking.location} · ${booking.date}`}
         </p>
       </div>
@@ -307,7 +308,7 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
   // Notify parent dashboard of unread count for sidebar badge
   useEffect(() => {
     onUnreadChange?.(totalUnread)
-  }, [totalUnread])
+  }, [totalUnread, onUnreadChange])
   const other       = activeBooking ? (isGuide ? activeBooking.touristName : activeBooking.guideName) : null
   const otherColor  = avatarColor(other || '')
   const grouped     = groupMessages(messages)
@@ -339,16 +340,16 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
 
       {/* Chat layout */}
       <div
-        className="bg-white rounded-3xl shadow-sm border border-sand/60 overflow-hidden flex"
+        className="bg-white rounded-3xl shadow-sm border border-sand overflow-hidden flex"
         style={{ height: '75vh' }}
       >
         {/* ── Sidebar ── */}
-        <div className="w-80 shrink-0 border-r border-sand/60 flex flex-col bg-cream/40">
+        <div className={`w-full md:w-64 xl:w-80 shrink-0 border-r border-sand flex-col bg-cream/40 ${activeBooking ? "hidden md:flex" : "flex"}`}>
           {/* Sidebar header */}
-          <div className="px-5 py-4 border-b border-sand/60 bg-white">
+          <div className="px-5 py-4 border-b border-sand bg-white">
             <div className="flex items-center justify-between">
               <p className="font-playfair text-base text-charcoal font-bold">Chats</p>
-              <span className="bg-sand font-garamond text-xs text-charcoal/50 px-3 py-1 rounded-full">
+              <span className="bg-sand font-garamond text-xs text-muted px-3 py-1 rounded-full">
                 {bookings.length} active
               </span>
             </div>
@@ -359,17 +360,17 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
             {loadingChats && (
               <div className="p-8 text-center">
                 <div className="w-8 h-8 border-2 border-charcoal/20 border-t-charcoal rounded-full animate-spin mx-auto mb-3" />
-                <p className="font-garamond text-sm text-charcoal/40">Loading chats...</p>
+                <p className="font-garamond text-sm text-muted">Loading chats...</p>
               </div>
             )}
 
             {!loadingChats && bookings.length === 0 && (
               <div className="p-8 text-center">
                 <div className="w-16 h-16 bg-sand rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
-                  💬
+                  <PiChatsCircleDuotone className="text-clay" />
                 </div>
                 <p className="font-playfair text-base text-charcoal font-semibold mb-1">No chats yet</p>
-                <p className="font-garamond text-xs text-charcoal/50 leading-relaxed">
+                <p className="font-garamond text-xs text-muted leading-relaxed">
                   Chats open once a booking is confirmed.
                 </p>
               </div>
@@ -393,23 +394,26 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
         </div>
 
         {/* ── Chat window ── */}
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className={`flex-1 flex-col min-w-0 ${activeBooking ? "flex" : "hidden md:flex"}`}>
           {!activeBooking ? (
             <div className="flex-1 flex flex-col items-center justify-center p-10 text-center bg-cream/20">
               <div className="w-20 h-20 bg-sand rounded-full flex items-center justify-center text-4xl mb-6 shadow-inner">
-                💬
+                <PiChatsCircleDuotone className="text-clay" />
               </div>
               <p className="font-playfair text-xl text-charcoal font-bold mb-2">
                 Select a conversation
               </p>
-              <p className="font-garamond text-sm text-charcoal/50 max-w-xs leading-relaxed">
+              <p className="font-garamond text-sm text-muted max-w-xs leading-relaxed">
                 Choose a chat from the left to start messaging in real time.
               </p>
             </div>
           ) : (
             <>
               {/* Chat header */}
-              <div className="px-6 py-4 bg-white border-b border-sand/60 flex items-center justify-between shrink-0">
+              <div className="px-3 py-4 bg-white border-b border-sand flex flex-wrap items-center gap-2 shrink-0">
+                <button className="md:hidden p-2" aria-label="Back to chats" onClick={() => setActiveBooking(null)}>
+                  <PiArrowLeft size={20} />
+                </button>
                 <div className="flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-playfair font-bold ${otherColor}`}>
                     {other?.[0]?.toUpperCase()}
@@ -424,11 +428,11 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
                 </div>
 
                 {/* Trip info pill */}
-                <div className="bg-sand rounded-full px-4 py-1.5 flex items-center gap-2">
+                <div className="ml-auto bg-cream rounded-full px-4 py-1.5 flex items-center gap-2">
                   <span className="text-sm">📅</span>
                   <div className="text-right">
                     <p className="font-garamond text-xs text-charcoal/70 font-semibold">{activeBooking.location}</p>
-                    <p className="font-garamond text-xs text-charcoal/40">{activeBooking.date}</p>
+                    <p className="font-garamond text-xs text-muted">{activeBooking.date}</p>
                   </div>
                 </div>
               </div>
@@ -439,7 +443,7 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
                   <div className="text-center mt-16">
                     <div className="text-5xl mb-3">👋</div>
                     <p className="font-playfair text-base text-charcoal font-semibold mb-1">Start the conversation</p>
-                    <p className="font-garamond text-sm text-charcoal/40">Say hello to get started!</p>
+                    <p className="font-garamond text-sm text-muted">Say hello to get started!</p>
                   </div>
                 )}
 
@@ -461,14 +465,14 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
               </div>
 
               {/* Input area */}
-              <div className="bg-white border-t border-sand/60 px-5 py-4 shrink-0">
+              <div className="bg-white border-t border-sand px-5 py-4 shrink-0">
                 {/* Quick replies */}
                 <div className="flex gap-2 mb-3 overflow-x-auto pb-1 scrollbar-hide">
                   {QUICK_REPLIES.map(pill => (
                     <button
                       key={pill}
                       onClick={() => { setText(pill); inputRef.current?.focus() }}
-                      className="shrink-0 bg-sand border border-sand/60 font-garamond text-xs text-charcoal/60 px-3 py-1.5 rounded-full hover:border-charcoal/30 hover:text-charcoal hover:bg-cream transition-all duration-150"
+                      className="shrink-0 bg-sand border border-sand font-garamond text-xs text-muted px-3 py-1.5 rounded-full hover:border-charcoal/30 hover:text-charcoal hover:bg-cream transition-all duration-150"
                     >
                       {pill}
                     </button>
@@ -476,7 +480,7 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
                 </div>
 
                 {/* Input row */}
-                <div className="flex items-center gap-3 bg-sand rounded-2xl px-4 py-2 border border-sand/60 focus-within:border-charcoal/30 transition-colors">
+                <div className="flex items-center gap-3 bg-sand rounded-2xl px-4 py-2 border border-sand focus-within:border-charcoal/30 transition-colors">
                   <input
                     ref={inputRef}
                     type="text"
@@ -484,7 +488,7 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
                     onChange={e => setText(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
                     placeholder="Type a message..."
-                    className="flex-1 bg-transparent font-garamond text-sm text-charcoal placeholder:text-charcoal/35 outline-none"
+                    className="flex-1 min-w-0 bg-transparent font-garamond text-sm text-charcoal placeholder:text-muted outline-none"
                   />
                   <button
                     onClick={sendMessage}
@@ -492,7 +496,7 @@ export default function ChatPanel({ isGuide = true, onUnreadChange }) {
                     className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm transition-all duration-200 shrink-0 ${
                       text.trim()
                         ? 'bg-charcoal text-white hover:bg-saffron hover:text-charcoal'
-                        : 'bg-sand/60 text-charcoal/25 cursor-not-allowed'
+                        : 'bg-sand/60 text-muted cursor-not-allowed'
                     }`}
                   >
                     {sending ? (

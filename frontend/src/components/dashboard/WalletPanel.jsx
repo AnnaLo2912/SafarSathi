@@ -228,15 +228,6 @@ export default function WalletPanel() {
     setTimeout(() => setError(null), 3000)
   }
 
-  function downloadQRCode(qrRef, name) {
-    const canvas = qrRef.current
-    if (!canvas) return
-    const link = document.createElement('a')
-    link.href = canvas.toDataURL('image/png')
-    link.download = `${name}-qr.png`
-    link.click()
-  }
-
   const amountInINR = topUpAmount
     ? parseFloat(topUpAmount) * conversionRates[topUpCurrency]
     : 0
@@ -253,7 +244,7 @@ export default function WalletPanel() {
         <h1 className="font-playfair text-4xl text-charcoal font-bold mb-1">
           Spend smart,
         </h1>
-        <h1 className="font-playfair text-4xl text-saffron italic font-bold">
+        <h1 className="font-playfair text-4xl text-clay italic font-bold">
           travel further.
         </h1>
       </div>
@@ -261,32 +252,32 @@ export default function WalletPanel() {
       {/* ── BALANCE CARDS ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
         {/* USD */}
-        <div className="bg-cream rounded-3xl p-8 relative overflow-hidden border-2 border-deepblue/10">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-sand">
           <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-deepblue/5" />
           <div className="relative z-10">
-            <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/50 mb-3">
+            <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-3">
               USD Balance
             </div>
             <div className="font-playfair text-5xl text-charcoal font-bold mb-1">
               ${usdBalance.toFixed(2)}
             </div>
-            <div className="font-garamond text-sm text-charcoal/60">
+            <div className="font-garamond text-sm text-muted">
               Available for hotel payments
             </div>
           </div>
         </div>
 
         {/* INR */}
-        <div className="bg-cream rounded-3xl p-8 relative overflow-hidden border-2 border-saffron/20">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-sand">
           <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-saffron/10" />
           <div className="relative z-10">
-            <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/50 mb-3">
+            <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-3">
               INR Balance
             </div>
             <div className="font-playfair text-5xl text-charcoal font-bold mb-1">
               ₹{inrBalance.toLocaleString('en-IN')}
             </div>
-            <div className="font-garamond text-sm text-charcoal/60">
+            <div className="font-garamond text-sm text-muted">
               For local payments &amp; guides
             </div>
           </div>
@@ -294,13 +285,13 @@ export default function WalletPanel() {
       </div>
 
       {/* ── ADD MONEY SECTION ── */}
-      <div className="bg-sand rounded-3xl p-8 mb-8">
-        <div className="flex items-start justify-between mb-6">
+      <div className="bg-sand rounded-3xl p-4 sm:p-8 mb-8">
+        <div className="flex flex-col sm:flex-row items-start justify-between gap-3 mb-6">
           <div>
             <h2 className="font-playfair text-xl text-charcoal font-semibold">
               Add Money to Wallet
             </h2>
-            <p className="font-garamond text-sm text-charcoal/60 mt-1">
+            <p className="font-garamond text-sm text-muted mt-1">
               Choose your currency and amount, then select a payment method
             </p>
           </div>
@@ -311,24 +302,24 @@ export default function WalletPanel() {
 
         {/* Currency selector */}
         <div className="mb-6">
-          <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-3 block">
+          <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-3 block">
             Select Currency
           </label>
-          <div className="grid grid-cols-5 gap-3">
+          <div className="grid grid-cols-5 gap-1 sm:gap-3">
             {currencies.map((curr) => (
               <button
                 key={curr}
                 onClick={() => setTopUpCurrency(curr)}
                 className={`border-2 rounded-xl py-3 text-center transition-all duration-300 ${
                   topUpCurrency === curr
-                    ? 'border-saffron bg-saffron/10'
+                    ? 'border-clay bg-peach/20'
                     : 'border-sand bg-cream hover:border-saffron/50'
                 }`}
               >
                 <div className="font-playfair text-xl text-charcoal font-bold">
                   {currencySymbols[curr]}
                 </div>
-                <div className="font-garamond text-xs text-charcoal/50 mt-1">
+                <div className="font-garamond text-xs text-muted mt-1">
                   {curr}
                 </div>
               </button>
@@ -338,7 +329,7 @@ export default function WalletPanel() {
 
         {/* Amount input */}
         <div className="mb-6">
-          <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+          <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
             Enter Amount ({topUpCurrency})
           </label>
           <input
@@ -350,7 +341,7 @@ export default function WalletPanel() {
             className="w-full bg-cream border border-cream focus:border-saffron focus:outline-none font-garamond text-lg text-charcoal px-5 py-4 rounded-2xl transition-colors"
           />
           {topUpAmount && (
-            <div className="mt-2 text-sm font-garamond text-charcoal/60">
+            <div className="mt-2 text-sm font-garamond text-muted">
               ≈ ₹{amountInINR.toLocaleString('en-IN', { maximumFractionDigits: 0 })} INR
             </div>
           )}
@@ -358,24 +349,24 @@ export default function WalletPanel() {
 
         {/* Quick amounts */}
         <div className="mb-8">
-          <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-3 block">
+          <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-3 block">
             Quick Select
           </label>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {quickAmounts.map((amount) => (
               <button
                 key={amount}
                 onClick={() => setTopUpAmount(amount.toString())}
                 className={`border-2 rounded-2xl py-3 text-center transition-all duration-300 ${
                   topUpAmount === amount.toString()
-                    ? 'border-saffron bg-saffron/10'
+                    ? 'border-clay bg-peach/20'
                     : 'border-sand bg-cream hover:border-saffron/50'
                 }`}
               >
                 <div className="font-playfair text-2xl text-charcoal font-bold">
                   {sym}{amount}
                 </div>
-                <div className="font-garamond text-xs text-charcoal/50 mt-1">
+                <div className="font-garamond text-xs text-muted mt-1">
                   ≈ ₹{(amount * conversionRates[topUpCurrency]).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                 </div>
               </button>
@@ -397,7 +388,7 @@ export default function WalletPanel() {
               ✓ Ready to pay: {sym}{topUpAmount}{' '}
               (₹{amountInINR.toLocaleString('en-IN', { maximumFractionDigits: 0 })})
             </p>
-            <p className="font-garamond text-xs text-charcoal/60 mt-1">
+            <p className="font-garamond text-xs text-muted mt-1">
               Select a payment method below to proceed
             </p>
           </div>
@@ -428,7 +419,7 @@ export default function WalletPanel() {
               <h4 className="font-playfair text-lg text-charcoal font-semibold mb-2">
                 Razorpay
               </h4>
-              <p className="font-garamond text-sm text-charcoal/60 mb-4">
+              <p className="font-garamond text-sm text-muted mb-4">
                 UPI / Cards / NetBanking
               </p>
               <button
@@ -458,7 +449,7 @@ export default function WalletPanel() {
         >
           <div>
             <h2 className="font-playfair text-2xl text-charcoal font-bold">💸 Send Money to Phone</h2>
-            <p className="font-garamond text-sm text-charcoal/60 mt-1">Transfer funds to any phone number worldwide</p>
+            <p className="font-garamond text-sm text-muted mt-1">Transfer funds to any phone number worldwide</p>
           </div>
           <div className="text-2xl">{showSendMoney ? '−' : '+'}</div>
         </button>
@@ -466,7 +457,7 @@ export default function WalletPanel() {
         {showSendMoney && (
           <div className="mt-6 pt-6 border-t border-deepblue/20">
             <div className="mb-4">
-              <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+              <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                 Recipient Phone Number (with country code, e.g., +919876543210)
               </label>
               <input
@@ -479,7 +470,7 @@ export default function WalletPanel() {
             </div>
 
             <div className="mb-6">
-              <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-2 block">
+              <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-2 block">
                 Amount in INR (₹)
               </label>
               <div className="flex gap-3 mb-3">
@@ -500,7 +491,7 @@ export default function WalletPanel() {
                 onChange={(e) => setSendMoneyAmount(e.target.value)}
                 className="w-full bg-cream border border-deepblue/20 focus:border-deepblue focus:outline-none font-garamond text-lg text-charcoal px-5 py-3 rounded-2xl transition-colors"
               />
-              <div className="mt-2 text-xs font-garamond text-charcoal/50">
+              <div className="mt-2 text-xs font-garamond text-muted">
                 Available Balance: ₹{inrBalance.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
               </div>
             </div>
@@ -513,7 +504,7 @@ export default function WalletPanel() {
               {isProcessing ? 'Processing…' : `✓ Send ₹${sendMoneyAmount || '0'}`}
             </button>
 
-            <p className="font-garamond text-xs text-charcoal/50 mt-4 text-center">
+            <p className="font-garamond text-xs text-muted mt-4 text-center">
               Recipient will receive SMS notification with payment details
             </p>
           </div>
@@ -526,18 +517,18 @@ export default function WalletPanel() {
           <h2 className="font-playfair text-xl text-charcoal font-semibold">
             Transaction History
           </h2>
-          <button className="border border-sand text-charcoal/50 font-garamond text-xs px-4 py-2 rounded-full hover:border-saffron hover:text-saffron transition-all">
+          <button className="border border-sand text-muted font-garamond text-xs px-4 py-2 rounded-full hover:border-saffron hover:text-clay transition-all">
             Export CSV
           </button>
         </div>
 
         {isLoading ? (
           <div className="text-center py-8">
-            <p className="font-garamond text-charcoal/60">Loading transactions…</p>
+            <p className="font-garamond text-muted">Loading transactions…</p>
           </div>
         ) : transactions.length === 0 ? (
           <div className="text-center py-8">
-            <p className="font-garamond text-charcoal/60">No transactions yet</p>
+            <p className="font-garamond text-muted">No transactions yet</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -556,11 +547,11 @@ export default function WalletPanel() {
                       {formatted.title}
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="font-garamond text-xs text-charcoal/50">
+                      <span className="font-garamond text-xs text-muted">
                         {formatted.subtitle}
                       </span>
-                      <span className="font-garamond text-xs text-charcoal/40">·</span>
-                      <span className="font-garamond text-xs text-charcoal/40">
+                      <span className="font-garamond text-xs text-muted">·</span>
+                      <span className="font-garamond text-xs text-muted">
                         {formatted.date}
                       </span>
                     </div>

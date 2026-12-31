@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { FiMapPin, FiShield, FiUser, FiPhone, FiPlus, FiTrash2, FiX, FiCheck } from 'react-icons/fi'
 import { useAuth } from '../../context/AuthContext'
 import { auth } from '../../firebase'
@@ -42,27 +42,27 @@ function AddContactModal({ onClose, onAdded }) {
       <div className="bg-cream rounded-3xl p-8 w-full max-w-md shadow-2xl">
         <div className="flex items-center justify-between mb-6">
           <h3 className="font-playfair text-xl text-charcoal font-bold">Add Emergency Contact</h3>
-          <button onClick={onClose} className="text-charcoal/40 hover:text-charcoal"><FiX size={20} /></button>
+          <button onClick={onClose} className="text-muted hover:text-charcoal"><FiX size={20} /></button>
         </div>
 
         {error && <div className="bg-red-50 text-red-600 font-garamond text-sm px-4 py-3 rounded-xl mb-4">❌ {error}</div>}
 
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Full Name</label>
+            <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Full Name</label>
             <input type="text" placeholder="e.g. Mum" value={form.name}
               onChange={e => setForm(p => ({ ...p, name: e.target.value }))} required
               className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
           </div>
           <div>
-            <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Phone (with country code)</label>
+            <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Phone (with country code)</label>
             <input type="tel" placeholder="9876543210" value={form.phone}
               onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} required
               className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors" />
-            <p className="font-garamond text-xs text-charcoal/40 mt-1">Indian 10-digit mobile number</p>
+            <p className="font-garamond text-xs text-muted mt-1">Indian 10-digit mobile number</p>
           </div>
           <div>
-            <label className="font-garamond text-xs uppercase tracking-widest text-charcoal/60 mb-1.5 block">Relation</label>
+            <label className="font-garamond text-xs uppercase tracking-widest text-muted mb-1.5 block">Relation</label>
             <select value={form.relation} onChange={e => setForm(p => ({ ...p, relation: e.target.value }))}
               className="w-full bg-sand border border-sand focus:border-saffron focus:outline-none font-garamond text-base text-charcoal px-4 py-3 rounded-xl transition-colors">
               {['Family', 'Friend', 'Partner', 'Colleague', 'Other'].map(r => <option key={r}>{r}</option>)}
@@ -80,7 +80,7 @@ function AddContactModal({ onClose, onAdded }) {
 
 // ── Main SafetyPanel ──────────────────────────────────────────
 export default function SafetyPanel() {
-  const { currentUser, userProfile } = useAuth()
+  const { currentUser } = useAuth()
 
   const [panicActive,    setPanicActive]    = useState(false)
   const [panicSent,      setPanicSent]      = useState(false)
@@ -170,29 +170,7 @@ export default function SafetyPanel() {
     }
   }
 
-  // Panic countdown
-  useEffect(() => {
-    if (!panicActive) return
-    if (countdown === 0) {
-      handleSendSOS()
-      return
-    }
-    const timer = setTimeout(() => setCountdown(c => c - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [panicActive, countdown])
-
-  function triggerPanic() {
-    if (!location) { alert('GPS location is required. Please allow location access.'); return }
-    setPanicActive(true)
-    setCountdown(3)
-  }
-
-  function cancelPanic() {
-    setPanicActive(false)
-    setCountdown(3)
-  }
-
-  async function handleSendSOS() {
+  const handleSendSOS = useCallback(async () => {
     setPanicActive(false)
     setSosLoading(true)
     try {
@@ -211,6 +189,28 @@ export default function SafetyPanel() {
     } finally {
       setSosLoading(false)
     }
+  }, [location])
+
+  // Panic countdown
+  useEffect(() => {
+    if (!panicActive) return
+    if (countdown === 0) {
+      handleSendSOS()
+      return
+    }
+    const timer = setTimeout(() => setCountdown(c => c - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [panicActive, countdown, handleSendSOS])
+
+  function triggerPanic() {
+    if (!location) { alert('GPS location is required. Please allow location access.'); return }
+    setPanicActive(true)
+    setCountdown(3)
+  }
+
+  function cancelPanic() {
+    setPanicActive(false)
+    setCountdown(3)
   }
 
   function resetPanic() {
@@ -231,7 +231,7 @@ export default function SafetyPanel() {
       <div className="mb-10">
         <div className="font-garamond text-xs uppercase tracking-widest text-terracotta mb-2">✦ Your Safety Hub</div>
         <h1 className="font-playfair text-4xl text-charcoal font-bold mb-1">Always protected,</h1>
-        <h1 className="font-playfair text-4xl text-saffron italic font-bold">wherever you go.</h1>
+        <h1 className="font-playfair text-4xl text-clay italic font-bold">wherever you go.</h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -275,7 +275,7 @@ export default function SafetyPanel() {
           <div className="bg-sand rounded-3xl p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-playfair text-lg text-charcoal font-semibold">My Phone Number</h2>
-              <button onClick={() => setEditingPhone(true)} className="font-garamond text-xs text-saffron underline">Edit</button>
+              <button onClick={() => setEditingPhone(true)} className="font-garamond text-xs text-clay underline">Edit</button>
             </div>
             {editingPhone ? (
               <div className="flex gap-2">
@@ -285,13 +285,13 @@ export default function SafetyPanel() {
                 <button onClick={savePhone} className="bg-charcoal text-cream px-4 py-3 rounded-xl hover:bg-saffron hover:text-charcoal transition-all">
                   <FiCheck size={18} />
                 </button>
-                <button onClick={() => setEditingPhone(false)} className="text-charcoal/40 px-3">
+                <button onClick={() => setEditingPhone(false)} className="text-muted px-3">
                   <FiX size={18} />
                 </button>
               </div>
             ) : (
               <div className="bg-cream rounded-xl px-4 py-3 font-garamond text-base text-charcoal">
-                {userPhone || <span className="text-charcoal/40 italic">Not set — add your number for SOS alerts</span>}
+                {userPhone || <span className="text-muted italic">Not set — add your number for SOS alerts</span>}
               </div>
             )}
           </div>
@@ -311,20 +311,20 @@ export default function SafetyPanel() {
             ) : contacts.length === 0 ? (
               <div className="text-center py-6">
                 <p className="text-3xl mb-2">📵</p>
-                <p className="font-garamond text-sm text-charcoal/50">No emergency contacts yet</p>
-                <p className="font-garamond text-xs text-charcoal/40 mt-1">Add contacts to receive SOS alerts</p>
+                <p className="font-garamond text-sm text-muted">No emergency contacts yet</p>
+                <p className="font-garamond text-xs text-muted mt-1">Add contacts to receive SOS alerts</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {contacts.map(c => (
                   <div key={c._id} className="flex items-center justify-between bg-cream rounded-2xl px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-saffron/20 flex items-center justify-center font-playfair font-bold text-saffron text-sm">
+                      <div className="w-9 h-9 rounded-full bg-saffron/20 flex items-center justify-center font-playfair font-bold text-clay text-sm">
                         {c.name[0].toUpperCase()}
                       </div>
                       <div>
                         <p className="font-playfair text-sm text-charcoal font-semibold">{c.name}</p>
-                        <p className="font-garamond text-xs text-charcoal/50">{c.phone} · {c.relation}</p>
+                        <p className="font-garamond text-xs text-muted">{c.phone} · {c.relation}</p>
                       </div>
                     </div>
                     <button onClick={() => deleteContact(c._id)} className="text-red-400 hover:text-red-600 p-2 transition-colors">
@@ -337,7 +337,7 @@ export default function SafetyPanel() {
 
             {/* Fixed emergency numbers */}
             <div className="mt-4 pt-4 border-t border-sand space-y-2">
-              <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-2">India Emergency Numbers</p>
+              <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-2">India Emergency Numbers</p>
               {[
                 { label: 'All Emergencies', number: '112', icon: '🚨' },
                 { label: 'Ambulance',       number: '108', icon: '🏥' },
@@ -349,7 +349,7 @@ export default function SafetyPanel() {
                     <span>{c.icon}</span>
                     <span className="font-garamond text-sm text-charcoal/70">{c.label}</span>
                   </div>
-                  <a href={`tel:${c.number}`} className="font-playfair text-base text-saffron font-bold hover:text-terracotta transition-colors">
+                  <a href={`tel:${c.number}`} className="font-playfair text-base text-clay font-bold hover:text-terracotta transition-colors">
                     {c.number}
                   </a>
                 </div>
@@ -384,11 +384,11 @@ export default function SafetyPanel() {
                   className="relative w-48 h-48 rounded-full bg-terracotta flex flex-col items-center justify-center shadow-2xl hover:bg-red-600 active:scale-95 transition-all duration-150 border-4 border-red-400/50">
                   <div className="text-4xl mb-1 font-bold text-white">!</div>
                   <span className="font-playfair text-2xl font-bold text-white">SOS</span>
-                  <span className="font-garamond text-xs text-white/80 uppercase tracking-widest">PANIC</span>
+                  <span className="font-garamond text-xs text-white uppercase tracking-widest">PANIC</span>
                 </button>
               </div>
 
-              <div className="font-garamond text-xs text-charcoal/50 mb-4">
+              <div className="font-garamond text-xs text-muted mb-4">
                 {location
                   ? `📍 GPS ready · Accuracy ${location.accuracy}m`
                   : locationError
@@ -398,7 +398,7 @@ export default function SafetyPanel() {
 
               {/* Alert preview */}
               <div className="bg-cream rounded-2xl p-4 text-left">
-                <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-2">Who will be alerted:</p>
+                <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-2">Who will be alerted:</p>
                 <div className="space-y-1">
                   {contacts.map(c => (
                     <div key={c._id} className="flex items-center gap-2 font-garamond text-sm text-charcoal/70">
@@ -418,7 +418,7 @@ export default function SafetyPanel() {
             <div className="bg-sand rounded-3xl p-8 text-center border-2 border-terracotta/20">
               <div className="font-garamond text-sm text-charcoal/70 mb-4 uppercase tracking-widest">Sending Alert In...</div>
               <div className="font-playfair text-9xl text-terracotta font-bold animate-pulse">{countdown}</div>
-              <div className="font-garamond text-base text-charcoal/60 mb-8">
+              <div className="font-garamond text-base text-muted mb-8">
                 SMS will be sent to {contacts.length} contact{contacts.length !== 1 ? 's' : ''} + your guide
               </div>
               <button onClick={cancelPanic}
@@ -433,7 +433,7 @@ export default function SafetyPanel() {
             <div className="bg-sand rounded-3xl p-8 text-center border-2 border-terracotta/20">
               <div className="inline-block w-12 h-12 border-4 border-terracotta/30 border-t-terracotta rounded-full animate-spin mb-4" />
               <p className="font-playfair text-xl text-charcoal font-bold">Sending SOS...</p>
-              <p className="font-garamond text-sm text-charcoal/60 mt-2">Alerting contacts via SMS</p>
+              <p className="font-garamond text-sm text-muted mt-2">Alerting contacts via SMS</p>
             </div>
           )}
 
@@ -453,7 +453,7 @@ export default function SafetyPanel() {
               {/* Who was alerted */}
               {sosResult?.sentTo?.length > 0 && (
                 <div className="bg-cream rounded-2xl p-4 mb-4 text-left">
-                  <p className="font-garamond text-xs uppercase tracking-widest text-charcoal/40 mb-2">SMS Sent To:</p>
+                  <p className="font-garamond text-xs uppercase tracking-widest text-muted mb-2">SMS Sent To:</p>
                   {sosResult.sentTo.map((c, i) => (
                     <div key={i} className={`flex items-center gap-2 font-garamond text-sm py-1 ${c.status === 'sent' ? 'text-green-600' : 'text-red-500'}`}>
                       {c.status === 'sent' ? '✓' : '✗'} {c.name} · {c.phone}
@@ -490,11 +490,11 @@ export default function SafetyPanel() {
           <div className="bg-sand rounded-3xl p-6">
             <div className="flex items-start justify-between mb-6">
               <div>
-                <div className="font-garamond text-xs uppercase tracking-widest text-charcoal/50 mb-1">Safety Score</div>
+                <div className="font-garamond text-xs uppercase tracking-widest text-muted mb-1">Safety Score</div>
                 <div className="font-playfair text-5xl text-charcoal font-bold">
                   {contacts.length > 0 && location ? '92' : contacts.length > 0 ? '75' : location ? '60' : '40'}
                 </div>
-                <div className="font-garamond text-sm text-charcoal/50">/ 100</div>
+                <div className="font-garamond text-sm text-muted">/ 100</div>
               </div>
               <div className="relative">
                 <div className="w-20 h-20 rounded-full border-4 border-green-400 flex items-center justify-center bg-green-50">
@@ -508,7 +508,7 @@ export default function SafetyPanel() {
               {contacts.length > 0 && <div className="bg-green-100 text-green-700 font-garamond text-xs px-3 py-1 rounded-full border border-green-200">✓ {contacts.length} Contact{contacts.length > 1 ? 's' : ''} Added</div>}
               {!location && <div className="bg-red-100 text-red-600 font-garamond text-xs px-3 py-1 rounded-full border border-red-200">✗ GPS Off</div>}
               {contacts.length === 0 && <div className="bg-amber-100 text-amber-700 font-garamond text-xs px-3 py-1 rounded-full border border-amber-200">⚠️ No Contacts</div>}
-              <div className="bg-cream font-garamond text-xs text-charcoal/60 px-3 py-1 rounded-full border border-sand">✓ Safe Zone</div>
+              <div className="bg-cream font-garamond text-xs text-muted px-3 py-1 rounded-full border border-sand">✓ Safe Zone</div>
             </div>
           </div>
         </div>

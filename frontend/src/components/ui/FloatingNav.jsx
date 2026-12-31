@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { cn } from "../../lib/utils";
 import { useAuth } from "../../context/AuthContext";
 
@@ -58,7 +58,7 @@ export const FloatingNav = ({ navItems, className }) => {
   }
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 1, y: -100 }}
       animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.2 }}
@@ -68,35 +68,36 @@ export const FloatingNav = ({ navItems, className }) => {
       )}
     >
       <div
-        className="flex items-center justify-center gap-2 rounded-full border border-sand/60 px-2 py-1.5 shadow-lg shadow-black/5 backdrop-blur-md"
+        className="flex items-center justify-center gap-0 sm:gap-2 rounded-full border border-sand/60 px-2 py-1.5 shadow-lg shadow-black/5 backdrop-blur-md"
         style={{ backgroundColor: 'rgb(53, 54, 53)' }}
       >
         {navItems.map((navItem, idx) => (
           <a
             key={`link=${idx}`}
+            aria-label={navItem.name}
             href={navItem.link}
             onClick={(e) => handleNavClick(e, navItem.link)}
-            className="relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold font-serif text-white transition-colors hover:bg-sand hover:text-charcoal uppercase tracking-widest text-xs"
+            className="relative flex items-center gap-1 rounded-full px-1 min-[370px]:px-2 lg:px-4 py-2 text-sm font-bold font-serif text-white transition-colors hover:bg-sand hover:text-charcoal uppercase tracking-widest text-xs"
           >
-            <span className="block sm:hidden">{navItem.icon}</span>
-            <span className="hidden sm:block text-xs">{navItem.name}</span>
+            <span className="block lg:hidden">{navItem.icon}</span>
+            <span className="hidden lg:block text-xs">{navItem.name}</span>
           </a>
         ))}
 
-        <div className="h-5 w-px bg-sand" />
+        <div className="h-5 w-px bg-sand mx-1" />
 
         {currentUser ? (
           /* Logged in — show Dashboard + Logout */
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               onClick={handleDashboard}
-              className="relative rounded-full border border-charcoal text-charcoal font-bold font-serif px-4 py-2 text-xs transition-all bg-[rgb(255,252,153)] hover:bg-[rgb(255,252,204)] uppercase tracking-wider"
+              className="relative rounded-full border border-charcoal text-charcoal font-bold font-serif px-1.5 sm:px-4 py-2 text-[10px] sm:text-xs transition-all bg-[rgb(255,252,153)] hover:bg-[rgb(255,252,204)] uppercase tracking-wider"
             >
               Dashboard
             </button>
             <button
               onClick={handleLogout}
-              className="relative rounded-full border border-white/30 text-white/70 font-serif px-4 py-2 text-xs transition-all hover:bg-white/10 uppercase tracking-wider"
+              className="relative rounded-full border border-white/30 text-white/70 font-serif px-1.5 sm:px-4 py-2 text-[10px] sm:text-xs transition-all hover:bg-white/10 uppercase tracking-wider"
             >
               Logout
             </button>
@@ -105,12 +106,12 @@ export const FloatingNav = ({ navItems, className }) => {
           /* Not logged in — show Login */
           <button
             onClick={() => navigate('/login')}
-            className="relative rounded-full border border-charcoal text-charcoal font-bold font-serif px-4 py-2 text-xs transition-all bg-[rgb(255,252,153)] hover:bg-[rgb(255,252,204)] uppercase tracking-wider"
+            className="relative rounded-full border border-charcoal text-charcoal font-bold font-serif px-1.5 sm:px-4 py-2 text-[10px] sm:text-xs transition-all bg-[rgb(255,252,153)] hover:bg-[rgb(255,252,204)] uppercase tracking-wider"
           >
             Login
           </button>
         )}
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };CDATASection.apply

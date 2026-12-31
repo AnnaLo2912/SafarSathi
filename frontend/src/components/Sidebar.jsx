@@ -1,112 +1,91 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { PiCompassDuotone, PiList, PiSidebarSimple, PiSignOut, PiX } from 'react-icons/pi'
 import { useAuth } from '../context/AuthContext'
-import { FiX, FiMenu, FiLogOut } from 'react-icons/fi'
 
-export default function Sidebar({ tabs, activeTab, setActiveTab, isDashboard = 'tourist', onToggle }) {
-  const [isOpen, setIsOpen] = useState(true)
+export default function Sidebar({ tabs, activeTab, setActiveTab, isDashboard }) {
+  const [collapsed, setCollapsed] = useState(false)
+  const drawer = useRef(null)
   const navigate = useNavigate()
   const { logout } = useAuth()
-
-  useEffect(() => {
-    if (onToggle) onToggle(isOpen)
-  }, [isOpen, onToggle])
+  const role = isDashboard === 'guide' ? 'Guide' : 'Tourist'
 
   async function handleLogout() {
     await logout()
     navigate('/')
   }
 
+  const brand = (
+    <span className="flex items-center gap-2 font-playfair font-bold text-xl">
+      <PiCompassDuotone size={30} className="text-clay" /> SafarSathi
+    </span>
+  )
+
+  function menu(mobile) {
+    const compact = !mobile && collapsed
+    return (
+      <div className="flex h-full flex-col bg-white p-3">
+        <div className="flex items-center justify-between py-4 px-2">
+          {!compact && brand}
+          <button
+            aria-label={mobile ? 'Close menu' : compact ? 'Expand sidebar' : 'Collapse sidebar'}
+            onClick={() => mobile ? drawer.current.close() : setCollapsed(!collapsed)}
+            className="p-2 rounded-lg hover:bg-cream"
+          >
+            {mobile ? <PiX size={22} /> : <PiSidebarSimple size={22} />}
+          </button>
+        </div>
+        <nav aria-label={role + ' dashboard'} className="flex-1 overflow-y-auto space-y-1 border-y border-sand py-5">
+          {!compact && <p className="text-xs uppercase tracking-widest text-muted px-4 mb-4">{role} dashboard</p>}
+          {tabs.map(tab => (
+            <button
+              key={tab.id}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
+              aria-label={tab.badge ? tab.label + ', ' + tab.badge + ' unread' : tab.label}
+              title={compact ? tab.label : undefined}
+              onClick={() => {
+                setActiveTab(tab.id)
+                if (mobile) drawer.current.close()
+                window.scrollTo({ top: 0, behavior: 'instant' })
+              }}
+              className={`relative flex items-center w-full gap-3 rounded-xl px-4 py-3.5 text-sm transition-colors focus-visible:-outline-offset-4 ${
+                activeTab === tab.id ? 'bg-[#fbe9df] text-clay font-semibold' : 'hover:bg-cream'
+              }`}
+            >
+              {tab.icon}
+              {!compact && tab.label}
+              {tab.badge > 0 && (
+                <span className={`rounded-full bg-clay text-xs text-white px-1.5 ${compact ? 'absolute top-1 right-1' : 'ml-auto'}`}>
+                  {tab.badge > 9 ? '9+' : tab.badge}
+                </span>
+              )}
+            </button>
+          ))}
+        </nav>
+        <button onClick={handleLogout} aria-label="Logout" title="Logout"
+          className="mt-3 flex items-center gap-3 p-4 rounded-xl text-sm hover:bg-cream">
+          <PiSignOut size={22} /> {!compact && 'Logout'}
+        </button>
+      </div>
+    )
+  }
+
   return (
     <>
-      {/* Sidebar */}
-      <div
-        className={`fixed left-0 top-0 h-full z-50 bg-[#F5EFE6] border border-coral/35 shadow-[6px_0_24px_rgba(44,44,44,0.08)] transition-all duration-300 flex flex-col ${
-          isOpen ? 'w-64' : 'w-20'
-        }`}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-6 border-b border-coral/20">
-          {isOpen && (
-            <div className="flex flex-col">
-              <h1 className="font-playfair text-lg font-bold text-charcoal">
-                SafarSathi
-              </h1>
-              <p className="text-xs text-saffron font-garamond italic">
-                {isDashboard === 'guide' ? 'Guide' : 'Tourist'}
-              </p>
-            </div>
-          )}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-charcoal text-xl hover:bg-sand rounded p-1 transition-colors"
-          >
-            {isOpen ? <FiX size={20} /> : <FiMenu size={20} />}
-          </button>
-        </div>
-
-        {/* Navigation Tabs */}
-        <nav className="flex-1 overflow-y-auto px-2 py-6 space-y-1">
-          {tabs.map((tab) => {
-            const hasUnread = tab.badge > 0
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`w-full flex items-center justify-start px-4 py-3 rounded-lg font-garamond text-sm transition-all duration-300 cursor-pointer ${
-                  activeTab === tab.id
-                    ? 'bg-saffron text-charcoal font-semibold'
-                    : 'text-charcoal hover:bg-sand/50'
-                }`}
-                title={!isOpen ? tab.label : ''}
-              >
-                {/* Icon with red dot */}
-                <span className="relative flex-shrink-0 w-6 text-center text-base">
-                  {tab.icon}
-                  {hasUnread && (
-                    <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-0.5 leading-none animate-pulse">
-                      {tab.badge > 9 ? '9+' : tab.badge}
-                    </span>
-                  )}
-                </span>
-
-                {/* Label + badge count when sidebar is open */}
-                {isOpen && (
-                  <span className="ml-4 truncate flex items-center gap-2 flex-1">
-                    {tab.label}
-                    {hasUnread && (
-                      <span className="ml-auto bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
-                        {tab.badge > 9 ? '9+' : tab.badge}
-                      </span>
-                    )}
-                  </span>
-                )}
-              </button>
-            )
-          })}
-        </nav>
-
-        {/* Footer - Logout */}
-        <div className="border-t border-coral/20 p-3">
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-4 px-4 py-3 rounded-lg font-garamond text-sm text-charcoal hover:bg-sand/50 transition-colors"
-            title={!isOpen ? 'Logout' : ''}
-          >
-            <span className="text-lg flex-shrink-0"><FiLogOut size={18} /></span>
-            {isOpen && <span>Logout</span>}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Toggle */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="md:hidden fixed bottom-6 right-6 z-40 bg-saffron text-charcoal rounded-full p-3 shadow-lg hover:bg-terracotta transition-colors"
-        title="Toggle Sidebar"
-      >
-        {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-      </button>
+      <aside className={`hidden lg:block sticky top-0 h-dvh shrink-0 border-r border-sand ${collapsed ? 'w-20' : 'w-64'}`}>
+        {menu(false)}
+      </aside>
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-2 bg-white border-b border-sand">
+        {brand}
+        <button aria-label="Open menu" onClick={() => drawer.current.showModal()} className="p-2">
+          <PiList size={26} />
+        </button>
+      </header>
+      <dialog ref={drawer} aria-label="Dashboard menu" onClick={event => {
+        if (event.target === drawer.current) drawer.current.close()
+      }} className="m-0 h-dvh max-h-none w-72 text-charcoal backdrop:bg-black/45">
+        {menu(true)}
+      </dialog>
     </>
   )
 }
